@@ -758,6 +758,54 @@ class Disciplina
         }
         unset($disciplina);
 
+        $exemplosDoDiaADia = [
+            'o-que-e-educacao-fiscal' => ['A turma consulta o site da prefeitura para descobrir onde pedir manutenção de uma praça.', 'Moradores comparam a informação de uma obra com o que observam no bairro e enviam uma dúvida pelo canal oficial.'],
+            'orcamento-publico' => ['Uma família acompanha a divulgação de uma nova unidade de saúde prevista no orçamento local.', 'Um estudante participa de uma consulta pública da escola ou do município sobre melhorias necessárias.'],
+            'nota-fiscal-e-cidadania' => ['Ao comprar um tênis, a família guarda a nota para consultar a política de troca.', 'Depois de contratar um conserto, o cliente confere se o serviço e o valor aparecem corretamente no documento fiscal.'],
+            'tributos-impostos-taxas-contribuicoes' => ['Ao pagar uma taxa ligada a um serviço específico, a pessoa confere a descrição e as regras da cobrança.', 'Em uma conversa sobre impostos, alguém separa o conceito de tributo dos preços de uma compra particular.'],
+            'tributos-no-consumo' => ['Ao comparar duas marcas de um mesmo produto, o consumidor verifica o preço final e as informações da nota.', 'Uma pessoa consulta a discriminação de valores da compra em vez de presumir quanto corresponde a cada custo.'],
+            'competencias-tributarias' => ['Um morador pesquisa no portal municipal informações sobre o IPTU do imóvel da família.', 'Uma família verifica no site oficial do estado as orientações sobre o IPVA do veículo.'],
+            'impostos-no-dia-a-dia' => ['Ao conversar sobre uma conta de serviço, a família consulta a descrição dos valores antes de tirar conclusões.', 'Uma pessoa confere em fonte oficial a que tipo de situação um imposto está relacionado.'],
+            'tributos-e-servicos-publicos' => ['Moradores acompanham no portal público a previsão de gastos com a reforma de uma escola.', 'Uma comunidade verifica atualizações oficiais sobre a coleta de lixo e registra um problema no canal adequado.'],
+            'como-montar-orcamento-pessoal' => ['Um estudante anota a mesada recebida e os gastos com lanche e transporte durante a semana.', 'A família revisa as despesas do mês antes de decidir se uma nova assinatura cabe no orçamento.'],
+            'metas-e-reserva' => ['Uma pessoa divide em etapas a economia para comprar um material escolar no próximo semestre.', 'A família planeja como lidar com um conserto inesperado sem usar o dinheiro destinado às contas essenciais.'],
+            'necessidades-e-desejos' => ['Antes de comprar um jogo, alguém verifica se já pagou o transporte e o material de estudo do mês.', 'Uma família compara modelos de mochila e escolhe uma opção que atende à necessidade e ao valor disponível.'],
+            'registro-de-gastos' => ['Alguém anota os pequenos lanches da semana e percebe quanto gastou no total.', 'A família separa as compras de mercado, transporte e lazer para entender as despesas de cada grupo.'],
+            'compras-planejadas' => ['Antes de comprar um fone, o estudante compara preços e verifica a garantia.', 'Uma família soma as parcelas de um eletrodoméstico com as contas que já vencem no mês.'],
+            'juros-compostos' => ['Em uma atividade escolar, a turma compara como um valor cresce em diferentes períodos e taxas.', 'Antes de parcelar uma compra, a família confere se o valor informado inclui juros e outros custos.'],
+            'juros-simples-e-compostos' => ['A turma calcula um exemplo com o mesmo valor inicial para perceber a diferença entre juros simples e compostos.', 'Ao comparar duas simulações, a família confere se o prazo e a taxa estão expressos no mesmo período.'],
+            'risco-e-liquidez' => ['Uma pessoa verifica o prazo para resgatar uma aplicação antes de separar dinheiro para uma meta próxima.', 'Ao comparar opções, alguém lê as regras para saber se o valor pode variar ou ficar indisponível por um período.'],
+            'objetivos-e-investimentos' => ['Uma família define se está guardando recursos para uma despesa próxima ou para um plano de longo prazo.', 'Antes de escolher um produto, um estudante conversa com um responsável e consulta as regras em fonte oficial.'],
+            'protecao-contra-golpes-financeiros' => ['Uma pessoa recebe promessa de lucro garantido por mensagem e decide não enviar dinheiro antes de verificar a oferta.', 'Um estudante pede ajuda a um responsável ao receber um link que solicita senha ou código bancário.'],
+            'cartao-de-credito-e-rotativo' => ['A família confere a fatura do cartão e identifica uma compra que não reconhece antes de falar com o banco.', 'Antes de parcelar a fatura, alguém verifica as condições e o total que poderá pagar.'],
+            'custo-efetivo-total' => ['Ao pesquisar um empréstimo, uma pessoa compara o CET e o total das parcelas em propostas diferentes.', 'Uma família pede que a instituição explique todas as cobranças antes de assinar um financiamento.'],
+            'planejamento-de-dividas' => ['Alguém organiza vencimentos em um calendário para não esquecer uma conta combinada.', 'A família entra em contato com a instituição por telefone oficial para entender opções de negociação.'],
+            'parcelamento-e-orcamento' => ['Antes de comprar um aparelho parcelado, a pessoa soma as prestações que já tem.', 'Um calendário ajuda a família a lembrar as datas das parcelas e das contas fixas.'],
+            'seguranca-em-operacoes-financeiras' => ['Ao receber uma mensagem sobre uma compra suspeita, a pessoa abre o aplicativo oficial sem clicar no link.', 'Um estudante nunca informa o código recebido por SMS e pede ajuda a um adulto de confiança.'],
+            'o-que-e-inflacao' => ['A família compara o preço de itens básicos em semanas diferentes para planejar as compras.', 'Uma pessoa revê o orçamento quando transporte e alimentação ficam mais caros.'],
+            'ipca-e-precos' => ['Uma família percebe que a alta de um item que compra muito pode afetar seu orçamento de forma diferente da média.', 'Um estudante consulta o período e a fonte de um dado de inflação antes de compartilhar a informação.'],
+            'selic-e-juros' => ['Ao ouvir uma notícia sobre a Selic, uma família pesquisa a explicação em um canal oficial do Banco Central.', 'Uma pessoa compara as condições de crédito oferecidas, pois as taxas podem variar entre instituições e produtos.'],
+            'oferta-e-demanda' => ['Uma feira recebe menos frutas após uma semana de chuva e alguns preços mudam.', 'Em época de volta às aulas, a procura por certos materiais aumenta e as famílias pesquisam várias lojas.'],
+            'crescimento-e-emprego' => ['Uma loja que recebe mais pedidos pode organizar turnos ou contratar ajuda conforme sua necessidade.', 'Uma família observa como mudanças no trabalho e na renda afetam o planejamento das despesas.'],
+        ];
+
+        foreach ($dados as $slug => &$disciplina) {
+            foreach ($disciplina['conteudos'] as &$conteudo) {
+                $novosExemplos = $exemplosDoDiaADia[$conteudo['slug']] ?? [];
+                $conteudo['exemplos'] = array_merge($conteudo['exemplos'] ?? [], $novosExemplos);
+
+                $explicacoes = array_map(
+                    static fn (array $questao): string => $questao['explicacao'],
+                    $conteudo['quiz'] ?? []
+                );
+                if ($explicacoes !== []) {
+                    $conteudo['pontos'] = $explicacoes;
+                }
+            }
+            unset($conteudo);
+        }
+        unset($disciplina);
+
         return $dados;
     }
 }

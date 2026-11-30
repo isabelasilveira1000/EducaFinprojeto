@@ -202,6 +202,12 @@
 .ef-lesson-step{display:inline-block;margin-bottom:12px;color:var(--fg-i);font-size:.78rem;font-weight:800;letter-spacing:.1em}
 .ef-lesson-section h2{margin:0 0 15px;font-size:clamp(1.7rem,3vw,2.25rem);font-weight:800;letter-spacing:-.025em}
 .ef-lesson-paragraph{max-width:850px;margin:0;color:#344139;font-family:var(--ef-serif);font-size:1.2rem;line-height:1.85}
+.ef-keypoints-section{padding:26px;background:linear-gradient(135deg,var(--ef-card),color-mix(in srgb,var(--bg-i) 48%,#fff));border:1px solid var(--ef-line);border-radius:24px}
+.ef-keypoints-section h2{margin-bottom:7px}
+.ef-keypoints-intro{margin:0;color:var(--ef-soft);font-family:var(--ef-serif);font-size:1.05rem;line-height:1.6}
+.ef-keypoints-list{display:grid;gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.ef-keypoints-list li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:15px 16px;border:1px solid var(--ef-line);border-radius:15px;background:rgba(255,255,255,.82);color:#344139;line-height:1.65}
+.ef-keypoint-check{display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--bg-i);color:var(--fg-i);font-size:.92rem;font-weight:900}
 .ef-example-list{display:grid;gap:14px;margin-top:22px}
 .ef-example-card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:start;padding:20px;background:var(--ef-card);border:1px solid var(--ef-line);border-radius:18px}
 .ef-example-number{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--bg-i);color:var(--fg-i);font-weight:800}

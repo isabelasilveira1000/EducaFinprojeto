@@ -9,6 +9,7 @@ if (!isset($disciplina, $conteudo) || !is_array($disciplina) || !is_array($conte
 
 $quiz = is_array($conteudo['quiz'] ?? null) ? $conteudo['quiz'] : [];
 $exemplos = is_array($conteudo['exemplos'] ?? null) ? $conteudo['exemplos'] : [];
+$pontos = is_array($conteudo['pontos'] ?? null) ? $conteudo['pontos'] : [];
 ?>
 <div class="ef-lesson" style="--bg-i:<?= e($disciplina['bg']) ?>;--fg-i:<?= e($disciplina['fg']) ?>">
   <header class="ef-lesson-hero">
@@ -40,6 +41,7 @@ $exemplos = is_array($conteudo['exemplos'] ?? null) ? $conteudo['exemplos'] : []
     <nav class="ef-lesson-index" aria-label="Nesta aula">
       <strong>Nesta aula</strong>
       <a href="#conceito">O conceito</a>
+      <?php if ($pontos !== []): ?><a href="#pontos">Pontos para lembrar</a><?php endif; ?>
       <a href="#exemplos">Exemplos práticos</a>
       <a href="#quiz">Quiz</a>
     </nav>
@@ -51,8 +53,24 @@ $exemplos = is_array($conteudo['exemplos'] ?? null) ? $conteudo['exemplos'] : []
         <div class="ef-lesson-paragraph"><?= nl2br(e(str_replace('\\n', "\n", (string) ($conteudo['conceito'] ?? '')))) ?></div>
       </section>
 
+      <?php if ($pontos !== []): ?>
+        <section class="ef-lesson-section ef-keypoints-section" id="pontos">
+          <span class="ef-lesson-step">02 · REVISE</span>
+          <h2>Pontos para lembrar</h2>
+          <p class="ef-keypoints-intro">Ideias principais para retomar depois da leitura:</p>
+          <ul class="ef-keypoints-list">
+            <?php foreach ($pontos as $ponto): ?>
+              <li>
+                <span class="ef-keypoint-check" aria-hidden="true">✓</span>
+                <span><?= e($ponto) ?></span>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        </section>
+      <?php endif; ?>
+
       <section class="ef-lesson-section" id="exemplos">
-        <span class="ef-lesson-step">02 · VEJA NA PRÁTICA</span>
+        <span class="ef-lesson-step">03 · VEJA NA PRÁTICA</span>
         <h2>Exemplos do dia a dia</h2>
         <div class="ef-example-list">
           <?php foreach ($exemplos as $i => $exemplo): ?>
@@ -65,7 +83,7 @@ $exemplos = is_array($conteudo['exemplos'] ?? null) ? $conteudo['exemplos'] : []
       </section>
 
       <section class="ef-lesson-section ef-quiz-section" id="quiz">
-        <span class="ef-lesson-step">03 · TESTE O QUE APRENDEU</span>
+        <span class="ef-lesson-step">04 · TESTE O QUE APRENDEU</span>
         <h2>Hora do quiz!</h2>
         <p class="ef-quiz-intro">Responda às questões e confira seu resultado no final. Você pode tentar novamente quantas vezes quiser.</p>
 
