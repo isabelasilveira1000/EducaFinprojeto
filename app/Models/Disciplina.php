@@ -206,6 +206,201 @@ class Disciplina
         ];
     }
 
+    /** Novas disciplinas exibidas depois das seis categorias originais. */
+    private static function disciplinasNovas(): array
+    {
+        return [
+            'consumo-consciente' => [
+                'nome' => 'Consumo Consciente',
+                'descricao' => 'Compras por impulso, gatilhos de consumo e decisões mais inteligentes.',
+                'bg' => '#f8e3eb',
+                'fg' => '#b84e74',
+                'icone' => '<path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>',
+                'conteudos' => [[
+                    'slug' => 'escolhas-de-consumo',
+                    'titulo' => 'Compras por impulso e escolhas conscientes',
+                    'resumo' => 'Reconheça gatilhos de consumo e pense antes de decidir uma compra.',
+                    'tempo' => '6 min',
+                    'nivel' => 'Básico',
+                    'conceito' => 'Compras por impulso acontecem quando uma decisão é tomada rapidamente, sem avaliar a necessidade, o preço ou o efeito no orçamento. Promoções com prazo curto, anúncios personalizados, influenciadores e a vontade de acompanhar um grupo podem funcionar como gatilhos de consumo.\n\nUma pausa antes de comprar ajuda a perceber esses gatilhos. Pergunte a si mesmo se precisa do item, se já tem algo parecido, se o preço cabe no planejamento e se ainda escolheria comprá-lo amanhã. Comparar opções e conversar com alguém de confiança também ajuda a decidir com calma. Consumo consciente não significa nunca comprar; significa escolher com intenção.',
+                    'exemplos' => [
+                        'Uma pessoa vê uma promoção com contagem regressiva, fecha a página e compara o preço no dia seguinte.',
+                        'Um estudante deseja um acessório anunciado nas redes sociais e verifica se já tem algo que atende à mesma necessidade.',
+                        'Antes de finalizar uma compra online, alguém retira do carrinho os itens que adicionou sem planejar.',
+                        'Uma família combina um limite para lazer e compara opções antes de escolher uma atividade.',
+                    ],
+                    'quiz' => self::questoes([
+                        ['O que ajuda a fazer uma escolha de consumo consciente?', ['Comprar imediatamente tudo o que aparece em promoção.', 'Considerar necessidade, orçamento e opções disponíveis.', 'Ignorar a qualidade do produto.', 'Usar o limite do cartão como se fosse renda.'], 1, 'Considerar a necessidade, o orçamento e as alternativas ajuda a decidir com mais informação.'],
+                        ['Por que comparar produtos pode ser útil?', ['Para avaliar preço, qualidade e quantidade.', 'Para garantir que o produto nunca terá defeitos.', 'Para evitar conferir o orçamento.', 'Para comprar sempre o item mais caro.'], 0, 'A comparação permite analisar diferentes características antes de escolher.'],
+                        ['Qual atitude pode ajudar a evitar desperdício?', ['Planejar compras e aproveitar os alimentos disponíveis.', 'Comprar sem conferir o que já existe em casa.', 'Descartar produtos dentro do prazo.', 'Ignorar a quantidade necessária.'], 0, 'Planejar as compras e verificar o que já há em casa pode reduzir desperdícios.'],
+                    ]),
+                ]],
+            ],
+            'reserva-emergencia' => [
+                'nome' => 'Reserva de Emergência',
+                'descricao' => 'Quanto guardar, onde deixar o dinheiro e como começar do zero.',
+                'bg' => '#dff1ed',
+                'fg' => '#398276',
+                'icone' => '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="M9 12h6m-3-3v6"/>',
+                'conteudos' => [[
+                    'slug' => 'como-comecar-reserva-emergencia',
+                    'titulo' => 'Como começar uma reserva de emergência',
+                    'resumo' => 'Entenda para que serve a reserva e como criar o hábito de guardar.',
+                    'tempo' => '6 min',
+                    'nivel' => 'Básico',
+                    'conceito' => 'A reserva de emergência é um valor separado para ajudar a lidar com despesas inesperadas, como um conserto necessário ou uma mudança temporária na renda da família. Ela não deve ser confundida com dinheiro para compras planejadas ou lazer.\n\nNão é preciso começar com um valor alto. Uma primeira etapa pode ser definir uma quantia possível de guardar com regularidade e acompanhar o progresso. O dinheiro da reserva costuma precisar estar acessível e protegido; antes de escolher onde deixá-lo, compare regras de resgate, segurança, custos e possíveis riscos com a ajuda de um responsável. A quantia adequada depende das despesas e da realidade de cada família.',
+                    'exemplos' => [
+                        'Uma pessoa começa guardando uma pequena quantia que cabe no orçamento e registra o progresso mensal.',
+                        'A família conversa sobre quais despesas inesperadas poderiam ocorrer e define uma primeira meta possível.',
+                        'Antes de escolher uma aplicação para a reserva, alguém confere prazo de resgate, custos e regras com um responsável.',
+                        'Quando surge um gasto urgente, a família avalia a necessidade e usa apenas o valor necessário da reserva.',
+                    ],
+                    'quiz' => self::questoes([
+                        ['Para que serve uma reserva de emergência?', ['Para ajudar a lidar com despesas inesperadas.', 'Para garantir lucro em qualquer investimento.', 'Para pagar todas as compras por impulso.', 'Para substituir o orçamento.'], 0, 'A reserva pode ajudar a enfrentar imprevistos, conforme a realidade da família.'],
+                        ['Como alguém pode começar a formar uma reserva?', ['Guardando uma quantia possível com regularidade.', 'Esperando receber muito dinheiro de uma vez.', 'Pegando empréstimo sem planejamento.', 'Deixando de pagar despesas essenciais.'], 0, 'Começar com uma quantia possível e manter o hábito pode ajudar a construir a reserva aos poucos.'],
+                        ['O que avaliar ao escolher onde deixar a reserva?', ['Acesso ao dinheiro, regras, custos e segurança.', 'Somente uma promessa de rendimento alto.', 'A opinião de uma mensagem desconhecida.', 'A possibilidade de não conseguir resgatar.'], 0, 'É importante entender as condições e a facilidade de acesso antes de escolher.'],
+                    ]),
+                ]],
+            ],
+            'seguros-e-protecao' => [
+                'nome' => 'Seguros e Proteção',
+                'descricao' => 'Seguro de vida, saúde, residencial e como proteger o patrimônio.',
+                'bg' => '#e9eddc',
+                'fg' => '#707c3d',
+                'icone' => '<path d="M3 12a9 9 0 0 1 18 0c-1.8-2-4.2-2-6 0-1.8-2-4.2-2-6 0-1.8-2-4.2-2-6 0z"/><path d="M12 12v6a3 3 0 0 0 6 0"/>',
+                'conteudos' => [[
+                    'slug' => 'introducao-a-seguros-e-protecao',
+                    'titulo' => 'Para que servem os seguros?',
+                    'resumo' => 'Conheça a ideia de proteção e os cuidados antes de contratar um seguro.',
+                    'tempo' => '7 min',
+                    'nivel' => 'Básico',
+                    'conceito' => 'Seguro é um contrato que pode oferecer cobertura para situações descritas nas condições contratadas, em troca de um pagamento chamado prêmio. Há seguros ligados à vida, à saúde, à residência e a outros bens. A cobertura, os limites e as situações excluídas variam de um contrato para outro.\n\nAntes de contratar, é importante ler as condições, verificar o que está e o que não está coberto, entender valores, prazos, franquias e como pedir atendimento. Seguro não evita que um imprevisto aconteça nem significa que todo prejuízo será pago. Compare as informações e converse com um responsável de confiança para avaliar se a proteção faz sentido para a necessidade da família.',
+                    'exemplos' => [
+                        'Uma família lê as coberturas e exclusões de um seguro residencial antes de decidir se ele atende à sua necessidade.',
+                        'Antes de contratar um seguro de saúde, a pessoa confere a rede de atendimento e as regras do contrato.',
+                        'Ao comparar seguros de vida, a família verifica os valores, as pessoas protegidas e as condições da cobertura.',
+                        'Uma pessoa guarda o contrato e os contatos da seguradora para saber como agir se precisar de atendimento.',
+                    ],
+                    'quiz' => self::questoes([
+                        ['O que um seguro pode oferecer?', ['Cobertura para situações previstas no contrato.', 'Proteção contra qualquer problema, sem limites.', 'Pagamento garantido de todo prejuízo.', 'Substituição de um orçamento.'], 0, 'A cobertura depende das situações e condições especificadas no contrato.'],
+                        ['O que é importante conferir antes de contratar?', ['Coberturas, exclusões, valores e condições.', 'Somente o anúncio mais chamativo.', 'Apenas a cor do cartão.', 'Uma promessa verbal sem contrato.'], 0, 'Ler as condições ajuda a entender o que está coberto e quais regras se aplicam.'],
+                        ['O que significa uma exclusão no contrato?', ['Uma situação que não está incluída na cobertura.', 'Uma garantia de pagamento em qualquer caso.', 'Um tipo de desconto obrigatório.', 'O valor total do patrimônio.'], 0, 'Exclusões indicam situações que não fazem parte da cobertura contratada.'],
+                    ]),
+                ]],
+            ],
+        ];
+    }
+
+    /** Quatro aulas adicionais para cada uma das três novas disciplinas. */
+    private static function conteudosNovasDisciplinas(): array
+    {
+        $aula = static function (string $slug, string $titulo, string $resumo, string $conceito, array $exemplos, array $quiz): array {
+            return [
+                'slug' => $slug,
+                'titulo' => $titulo,
+                'resumo' => $resumo,
+                'tempo' => '6 min',
+                'nivel' => 'Básico',
+                'conceito' => $conceito,
+                'exemplos' => $exemplos,
+                'quiz' => self::questoes($quiz),
+            ];
+        };
+
+        return [
+            'reserva-emergencia' => [
+                $aula('definindo-meta-da-reserva', 'Definindo uma meta para a reserva', 'Planeje uma meta possível considerando despesas e realidade familiar.', 'A meta da reserva depende das despesas e da situação de cada família. Em vez de começar por um valor distante, é possível observar gastos essenciais e definir uma primeira etapa que caiba no planejamento.\n\nO valor guardado pode ser revisto ao longo do tempo, especialmente quando renda ou despesas mudarem. A reserva é um apoio para imprevistos; não existe uma quantia única que sirva para todas as pessoas. Decisões financeiras devem ser conversadas com os responsáveis da família.', ['A família lista despesas importantes para planejar uma meta.', 'Uma pessoa escolhe uma primeira etapa pequena e possível.', 'O plano é revisto após uma mudança na renda.', 'A quantia guardada é anotada para acompanhar o progresso.', 'A família conversa sobre quais situações considera imprevistos.'], [
+                    ['Como definir uma primeira meta para a reserva?', ['Considerando despesas e uma quantia possível.', 'Copiando o valor de outra família sem avaliar a própria situação.', 'Deixando de pagar despesas essenciais.', 'Escolhendo um valor impossível de acompanhar.'], 0, 'A meta deve considerar as despesas e as possibilidades da família.'],
+                    ['A mesma meta serve para todas as famílias?', ['Sim, em qualquer situação.', 'Não; despesas e realidades são diferentes.', 'Sim, se todas usarem o mesmo banco.', 'Não, porque metas não podem ser planejadas.'], 1, 'A necessidade de cada família varia, então a meta também pode variar.'],
+                    ['Quando pode ser útil rever o plano?', ['Quando renda ou despesas mudarem.', 'Nunca depois de começar.', 'Somente quando alguém fizer uma compra por impulso.', 'A cada hora, sem observar os gastos.'], 0, 'Mudanças na situação da família podem pedir ajustes no planejamento.'],
+                    ['O que ajuda a acompanhar a meta?', ['Registrar os valores guardados.', 'Ignorar qualquer progresso.', 'Misturar a reserva com gastos cotidianos sem anotar.', 'Compartilhar senhas.'], 0, 'Um registro simples permite acompanhar o progresso.'],
+                    ['A reserva deve substituir despesas essenciais?', ['Sim, sempre.', 'Não; o planejamento precisa considerar as despesas essenciais.', 'Sim, por tempo indeterminado.', 'Não, porque uma reserva não pode ser usada.'], 1, 'A meta deve caber no orçamento sem comprometer necessidades importantes.'],
+                ]),
+                $aula('onde-deixar-a-reserva', 'Onde deixar o dinheiro da reserva', 'Compare acesso, segurança, custos e regras antes de escolher.', 'A reserva precisa estar disponível quando surgir um imprevisto. Por isso, ao estudar onde deixá-la, é importante compreender o prazo de resgate, os custos, as regras e os riscos da opção. Não escolha apenas pela promessa de rendimento ou por uma recomendação sem fonte.\n\nProdutos financeiros têm condições diferentes e podem mudar. Consulte materiais oficiais da instituição e converse com um responsável antes de movimentar dinheiro. O conteúdo é educativo e não indica um produto específico.', ['A família lê as regras de resgate antes de escolher uma opção.', 'Uma pessoa verifica se existem custos para movimentar o valor.', 'Um responsável ajuda a conferir informações em canais oficiais.', 'A família evita colocar a reserva em algo cujo funcionamento não entende.', 'Alguém compara o prazo para acessar o dinheiro em diferentes opções.'], [
+                    ['O que é importante para o dinheiro da reserva?', ['Poder ser acessado conforme a necessidade e as regras conhecidas.', 'Ficar sempre bloqueado por prazo desconhecido.', 'Ter rendimento prometido sem qualquer risco.', 'Ser colocado em qualquer oferta recebida por mensagem.'], 0, 'Acesso e compreensão das regras são importantes para uma reserva.'],
+                    ['O que verificar antes de escolher uma opção?', ['Prazo, custos, regras e riscos.', 'Somente o anúncio.', 'Apenas a cor do aplicativo.', 'A promessa de retorno, sem ler condições.'], 0, 'As condições completas ajudam a comparar alternativas.'],
+                    ['Uma promessa de rendimento alto garante que a opção é segura?', ['Sim, sempre.', 'Não; é preciso verificar informações, riscos e regras.', 'Sim, se chegar por mensagem.', 'Não, porque nenhum dado pode ser consultado.'], 1, 'Promessas devem ser verificadas e não substituem a análise dos riscos.'],
+                    ['Quem pode ajudar um adolescente a avaliar uma aplicação?', ['Um responsável de confiança, junto com informações oficiais.', 'Um desconhecido que pede senha.', 'Qualquer perfil de rede social.', 'Ninguém; deve decidir sozinho.'], 0, 'Um responsável pode apoiar a avaliação e a consulta de fontes confiáveis.'],
+                    ['Este conteúdo recomenda um produto financeiro específico?', ['Sim, recomenda qualquer produto divulgado.', 'Não; ensina critérios gerais para estudar opções.', 'Sim, garante um rendimento.', 'Não, porque comparar opções é proibido.'], 1, 'O objetivo é educativo: conhecer critérios, não indicar um produto.'],
+                ]),
+                $aula('quando-usar-a-reserva', 'Quando usar a reserva', 'Diferencie imprevistos de compras que podem ser planejadas.', 'A reserva foi pensada para ajudar em despesas inesperadas e importantes. Antes de usá-la, vale entender o que aconteceu, qual valor é necessário e se há outras despesas essenciais próximas. Isso ajuda a evitar retiradas por impulso.\n\nDepois de usar parte do valor, a família pode rever o orçamento e planejar a recomposição aos poucos, conforme suas possibilidades. A prioridade é lidar com a necessidade real sem criar compromissos que não cabem na renda.', ['A família usa parte da reserva para um conserto urgente necessário.', 'Uma compra planejada para o próximo mês é incluída no orçamento, não tratada como emergência.', 'Após um imprevisto, a pessoa anota quanto foi usado.', 'A família revê despesas antes de planejar a recomposição.', 'Um adolescente conversa com o responsável antes de tomar uma decisão financeira.'], [
+                    ['Qual situação combina mais com o uso da reserva?', ['Uma despesa inesperada e necessária.', 'Uma compra por impulso que pode esperar.', 'Um presente escolhido sem planejamento.', 'Uma promoção com prazo curto.'], 0, 'A reserva pode apoiar a família diante de imprevistos importantes.'],
+                    ['O que fazer antes de retirar dinheiro?', ['Entender a necessidade e estimar o valor necessário.', 'Retirar tudo sem conferir a situação.', 'Ignorar as despesas do mês.', 'Usar por pressão de um anúncio.'], 0, 'Avaliar a situação ajuda a usar somente o necessário.'],
+                    ['Depois de usar parte da reserva, o que pode ajudar?', ['Rever o orçamento e planejar a recomposição possível.', 'Assumir uma dívida sem conhecer as condições.', 'Desistir de acompanhar as despesas.', 'Tentar recuperar o valor em uma oferta arriscada.'], 0, 'Um novo planejamento pode ajudar a recompor a reserva gradualmente.'],
+                    ['Uma compra planejada é sempre uma emergência?', ['Sim.', 'Não; ela pode ser organizada no orçamento.', 'Sim, se estiver em promoção.', 'Não, porque compras nunca podem ser planejadas.'], 1, 'Compras previstas podem ser organizadas como metas, em vez de usar a reserva.'],
+                    ['Quem deve apoiar decisões financeiras de um adolescente?', ['Um responsável de confiança.', 'Um contato desconhecido na internet.', 'Um anúncio comercial.', 'Uma pessoa que pede códigos de acesso.'], 0, 'Conversar com um responsável ajuda a avaliar decisões com segurança.'],
+                ]),
+                $aula('comecar-a-guardar-aos-poucos', 'Começando a guardar aos poucos', 'Crie um hábito de economia realista sem comprometer necessidades.', 'Guardar aos poucos pode ser uma maneira de iniciar uma reserva quando não há uma quantia grande disponível. O primeiro passo é conhecer o dinheiro que entra e as despesas necessárias, para então avaliar se existe um valor possível de separar.\n\nO valor e a frequência podem mudar. Se em algum período não for possível guardar, isso não significa fracasso: o plano pode ser ajustado. Evite pegar empréstimos ou deixar contas essenciais sem pagamento para formar uma reserva.', ['Uma pessoa separa uma quantia pequena quando recebe mesada, se isso for possível.', 'A família registra o que conseguiu guardar no mês.', 'O plano é reduzido quando aparece uma despesa essencial.', 'Uma meta é dividida em etapas para ficar mais fácil de acompanhar.', 'A família evita fazer dívida apenas para dizer que tem uma reserva.'], [
+                    ['Como começar a guardar?', ['Com uma quantia possível depois de considerar despesas essenciais.', 'Com dinheiro emprestado sem planejamento.', 'Deixando contas importantes sem pagamento.', 'Esperando ter uma grande quantia de uma vez.'], 0, 'Um começo realista considera as necessidades e possibilidades disponíveis.'],
+                    ['O que fazer se não puder guardar em um mês?', ['Rever o plano sem comprometer necessidades básicas.', 'Pegar qualquer empréstimo.', 'Ignorar as despesas.', 'Desistir de todo planejamento.'], 0, 'O plano pode ser ajustado quando a situação muda.'],
+                    ['Por que registrar o valor guardado?', ['Para acompanhar o progresso.', 'Para garantir lucro.', 'Para evitar conversar sobre o orçamento.', 'Para compartilhar dados bancários.'], 0, 'O registro ajuda a acompanhar o hábito e a meta.'],
+                    ['É necessário guardar a mesma quantia todo mês?', ['Sim, mesmo se faltar para despesas essenciais.', 'Não; o valor pode se ajustar à realidade.', 'Sim, usando crédito se necessário.', 'Não, porque guardar nunca ajuda.'], 1, 'A quantia deve respeitar as possibilidades e pode variar.'],
+                    ['Qual atitude deve ser evitada para formar a reserva?', ['Deixar de pagar necessidades essenciais ou pegar dívida sem avaliar.', 'Anotar o progresso.', 'Definir uma etapa possível.', 'Rever o orçamento.'], 0, 'A reserva não deve ser formada à custa de necessidades básicas ou dívidas sem planejamento.'],
+                ]),
+            ],
+            'consumo-consciente' => [
+                $aula('gatilhos-de-consumo', 'Reconhecendo gatilhos de consumo', 'Identifique situações que incentivam compras sem planejamento.', 'Gatilhos de consumo são estímulos que podem aumentar a vontade de comprar, como promoções com tempo limitado, notificações, anúncios personalizados ou comparação com outras pessoas. Perceber o que desperta essa vontade ajuda a fazer uma pausa antes de decidir.\n\nUma lista de compras, limites combinados e a espera antes de adquirir algo não essencial são estratégias simples. Se a publicidade fizer alguém se sentir pressionado ou inadequado, conversar com uma pessoa de confiança pode ajudar a refletir.', ['Uma pessoa desativa notificações de lojas para evitar compras por impulso.', 'Um estudante espera um dia antes de decidir sobre um item não essencial.', 'A família prepara uma lista antes de ir ao mercado.', 'Alguém pergunta se já possui um produto parecido.', 'Uma pessoa conversa com um responsável após se sentir pressionada por um anúncio.'], [
+                    ['Qual pode ser um gatilho de consumo?', ['Uma promoção com prazo curto que pressiona a decisão.', 'Uma lista de necessidades planejada.', 'Conferir o orçamento.', 'Comparar opções com calma.'], 0, 'A urgência da promoção pode pressionar uma decisão rápida.'],
+                    ['O que pode ajudar quando surge vontade de comprar por impulso?', ['Fazer uma pausa e avaliar a necessidade.', 'Finalizar a compra imediatamente.', 'Ignorar o valor.', 'Usar o limite disponível sem pensar.'], 0, 'Uma pausa abre espaço para considerar necessidade e orçamento.'],
+                    ['Por que uma lista de compras ajuda?', ['Ajuda a manter o foco no que foi planejado.', 'Garante que todos os produtos estarão baratos.', 'Substitui a necessidade de conferir preços.', 'Faz a renda aumentar.'], 0, 'A lista pode ajudar a reduzir compras não planejadas.'],
+                    ['Anúncios personalizados podem influenciar escolhas?', ['Sim; por isso é bom avaliar a necessidade antes de comprar.', 'Não, nunca influenciam ninguém.', 'Sim, então todo anúncio deve ser seguido.', 'Não; anúncios não existem na internet.'], 0, 'Anúncios podem estimular compras, então vale avaliar a decisão com calma.'],
+                    ['O que fazer se uma compra estiver causando pressão?', ['Conversar com alguém de confiança e rever a decisão.', 'Compartilhar dados bancários.', 'Comprar para agradar desconhecidos.', 'Ignorar o orçamento.'], 0, 'Apoio de alguém confiável pode ajudar a tomar uma decisão sem pressão.'],
+                ]),
+                $aula('publicidade-e-influenciadores', 'Publicidade, redes sociais e consumo', 'Entenda como anúncios e recomendações podem influenciar compras.', 'Anúncios e publicações de influenciadores podem apresentar produtos de forma atraente, mas nem sempre mostram todos os custos, limites ou condições. Uma recomendação pode ser publicidade, então é importante observar se há indicação de conteúdo patrocinado e pesquisar outras informações.\n\nAntes de comprar, procure detalhes sobre o produto, compare avaliações com senso crítico e confira o preço em fontes confiáveis. Não é preciso fornecer dados pessoais ou comprar algo para acompanhar um grupo ou criador de conteúdo.', ['Um estudante pesquisa um produto além de assistir ao vídeo de divulgação.', 'A família procura informações sobre preço e troca antes de concluir a compra.', 'Alguém percebe um aviso de publicidade em uma postagem patrocinada.', 'Uma pessoa evita enviar dados em uma promoção recebida por mensagem.', 'Um grupo conversa sobre a diferença entre opinião e anúncio.'], [
+                    ['Uma recomendação de produto em rede social pode ser publicidade?', ['Sim; vale observar se o conteúdo é patrocinado.', 'Não, nenhuma recomendação pode ser anúncio.', 'Sim, então o produto é sempre perfeito.', 'Não; todo conteúdo é imparcial.'], 0, 'Conteúdos podem ser patrocinados e devem ser avaliados com atenção.'],
+                    ['O que fazer antes de comprar algo anunciado?', ['Pesquisar condições e comparar informações.', 'Acreditar que toda promessa é garantida.', 'Enviar senha ao influenciador.', 'Comprar sem olhar o preço.'], 0, 'Pesquisar ajuda a conhecer melhor o produto e suas condições.'],
+                    ['Uma publicação mostra necessariamente todos os custos?', ['Sim, sempre.', 'Não; verifique preço e condições em outras fontes.', 'Sim, se tiver muitas curtidas.', 'Não, porque produtos não têm custo.'], 1, 'Um anúncio pode não apresentar todos os detalhes da compra.'],
+                    ['É preciso comprar um produto para pertencer a um grupo?', ['Sim, sempre.', 'Não; pertencimento não depende de uma compra.', 'Sim, se o anúncio disser isso.', 'Não, a menos que seja uma promoção.'], 1, 'A pressão social não precisa determinar uma decisão de consumo.'],
+                    ['Como proteger dados diante de uma promoção online?', ['Não compartilhar senhas e verificar a oferta por canais confiáveis.', 'Enviar códigos para receber desconto.', 'Clicar em qualquer link.', 'Publicar dados de pagamento.'], 0, 'Senhas e códigos devem ser protegidos, e as ofertas precisam ser verificadas.'],
+                ]),
+                $aula('planejando-compras', 'Planejando compras e orçamento', 'Use uma lista e compare preços antes de comprar.', 'Planejar uma compra começa por definir o que é necessário e quanto se pode gastar. Pesquisar preços e condições, considerar a durabilidade e verificar o que já existe em casa são passos que ajudam a evitar gastos duplicados.\n\nEm compras parceladas, considere todas as parcelas junto com os outros compromissos. O preço menor nem sempre representa a melhor escolha se o produto não atender à necessidade ou tiver condições desfavoráveis.', ['A família confere a despensa antes de preparar a lista do mercado.', 'Uma pessoa compara o preço por unidade de produtos de tamanhos diferentes.', 'O estudante verifica se o material escolar ainda pode ser usado.', 'Antes de parcelar, alguém soma as parcelas futuras.', 'A família define um limite de gastos para uma saída.'], [
+                    ['Qual é um bom primeiro passo para planejar uma compra?', ['Definir a necessidade e o limite disponível.', 'Comprar o primeiro produto anunciado.', 'Ignorar os gastos futuros.', 'Escolher sem saber o preço.'], 0, 'Saber o que é necessário e quanto cabe no orçamento orienta a pesquisa.'],
+                    ['Por que conferir o que já existe em casa?', ['Para evitar comprar algo que não é necessário.', 'Para garantir que o preço suba.', 'Para descartar todos os itens.', 'Para substituir o orçamento.'], 0, 'Conferir os itens disponíveis pode evitar compras duplicadas.'],
+                    ['O que comparar entre embalagens de tamanhos diferentes?', ['Preço por unidade e quantidade.', 'Somente a cor.', 'A quantidade de anúncios.', 'O número de curtidas.'], 0, 'Comparar unidade e quantidade ajuda a avaliar o custo.'],
+                    ['O que incluir ao avaliar uma compra parcelada?', ['Todas as parcelas e os demais compromissos.', 'Apenas a primeira parcela.', 'Somente o limite do cartão.', 'Uma renda que talvez apareça.'], 0, 'As parcelas futuras precisam caber junto com as outras despesas.'],
+                    ['Preço menor sempre significa melhor escolha?', ['Sim, em qualquer caso.', 'Não; também é preciso avaliar necessidade, qualidade e condições.', 'Sim, mesmo se o item não servir.', 'Não, porque preços não podem ser comparados.'], 1, 'Preço é um fator, mas a decisão também considera necessidade e qualidade.'],
+                ]),
+                $aula('durabilidade-e-desperdicio', 'Durabilidade, cuidado e desperdício', 'Pense no tempo de uso e no descarte ao escolher um produto.', 'A durabilidade indica por quanto tempo um produto pode atender à necessidade quando usado e cuidado conforme as orientações. Reparar, reutilizar ou compartilhar alguns itens pode ser uma alternativa, desde que seja adequada e segura.\n\nTambém vale observar o descarte e evitar desperdício de alimentos, energia e materiais. Uma escolha consciente considera o custo, a utilidade e o cuidado com os recursos, sem exigir que todas as pessoas tenham as mesmas opções.', ['Uma família segue as instruções para conservar um aparelho.', 'Um estudante reutiliza folhas em branco de um caderno antigo.', 'Vizinhos compartilham uma ferramenta usada poucas vezes.', 'A família planeja refeições para aproveitar alimentos.', 'Um produto quebrado é encaminhado ao descarte apropriado quando possível.'], [
+                    ['O que considerar além do preço ao escolher um item?', ['Utilidade, durabilidade e condições de uso.', 'Somente a embalagem.', 'A quantidade de anúncios.', 'A opinião de uma pessoa desconhecida.'], 0, 'A utilidade e a durabilidade também ajudam a avaliar uma compra.'],
+                    ['O que pode reduzir desperdício de alimentos?', ['Planejar refeições e verificar o que já há em casa.', 'Comprar sem conferir a despensa.', 'Descartar alimentos sem verificar.', 'Preparar sempre mais do que será usado.'], 0, 'Planejar refeições ajuda a usar melhor os alimentos disponíveis.'],
+                    ['Reutilizar um produto é sempre adequado?', ['Sim, mesmo quando não é seguro.', 'Pode ser uma opção quando for útil e segura.', 'Não, nunca.', 'Sim, sem considerar as condições.'], 1, 'A reutilização depende de ser apropriada e segura.'],
+                    ['Como cuidar melhor de um produto?', ['Seguir as orientações de uso e conservação.', 'Ignorar todas as instruções.', 'Usá-lo de qualquer forma.', 'Molhá-lo sempre.'], 0, 'Seguir as orientações pode ajudar a conservar o produto.'],
+                    ['O consumo consciente exige que todas as pessoas façam a mesma escolha?', ['Sim.', 'Não; as possibilidades e necessidades variam.', 'Sim, todos têm o mesmo orçamento.', 'Não, pois escolhas não têm consequências.'], 1, 'As decisões dependem da necessidade e da realidade de cada pessoa.'],
+                ]),
+            ],
+            'seguros-e-protecao' => [
+                $aula('seguro-de-vida', 'Noções sobre seguro de vida', 'Conheça o objetivo e as condições de um seguro de vida.', 'O seguro de vida pode prever pagamentos ou serviços para pessoas indicadas quando ocorre uma situação coberta, conforme o contrato. As condições variam: é preciso verificar quem está protegido, quais eventos estão incluídos, os limites, os custos e as exclusões.\n\nA contratação deve ser avaliada por adultos responsáveis pela família. Ler o contrato e perguntar sobre termos que não estejam claros ajuda a entender o que está sendo contratado. Um seguro não substitui conversas sobre planejamento e proteção familiar.', ['Um responsável lê quem são as pessoas indicadas na apólice.', 'A família confere quais situações estão cobertas.', 'Uma pessoa pergunta sobre termos que não entendeu.', 'O contrato é guardado em local conhecido pelos responsáveis.', 'A família compara condições antes de decidir.'], [
+                    ['O que pode estar previsto em um seguro de vida?', ['Coberturas descritas no contrato para situações específicas.', 'Pagamento de qualquer despesa sem condições.', 'Proteção contra todos os imprevistos.', 'Rendimento garantido.'], 0, 'As coberturas e condições são definidas no contrato.'],
+                    ['O que é importante verificar?', ['Pessoas protegidas, coberturas, limites e exclusões.', 'Somente o nome do produto.', 'A cor do documento.', 'Uma promessa sem registro.'], 0, 'Esses detalhes ajudam a compreender a proteção prevista.'],
+                    ['Um seguro cobre toda situação possível?', ['Sim, sempre.', 'Não; há condições e exclusões no contrato.', 'Sim, se for anunciado na internet.', 'Não, nenhum contrato pode explicar coberturas.'], 1, 'A cobertura depende das condições contratadas e pode ter exclusões.'],
+                    ['Quem deve avaliar uma contratação familiar?', ['Os adultos responsáveis, lendo e comparando as condições.', 'Um adolescente sozinho, sem informações.', 'Um perfil anônimo.', 'Qualquer pessoa que peça senha.'], 0, 'A decisão cabe aos responsáveis pela contratação, com informação clara.'],
+                    ['O que fazer diante de um termo desconhecido?', ['Pedir explicação antes de decidir.', 'Assinar sem ler.', 'Ignorar o contrato.', 'Compartilhar códigos de acesso.'], 0, 'Esclarecer dúvidas antes de contratar ajuda a entender as condições.'],
+                ]),
+                $aula('seguro-saude', 'Seguro e plano de saúde: o que observar', 'Compare rede, serviços, prazos e condições de atendimento.', 'Produtos de assistência à saúde podem ter redes, serviços, limites e regras diferentes. Antes de contratar, os responsáveis devem verificar onde há atendimento, quais serviços fazem parte, os prazos aplicáveis, os custos e como buscar ajuda.\n\nLeia as condições por fontes oficiais e não se baseie apenas em uma propaganda. As necessidades de saúde são pessoais; dúvidas sobre atendimento devem ser conversadas com os responsáveis e com profissionais adequados.', ['A família confere quais unidades fazem parte da rede de atendimento.', 'Um responsável lê as condições para consultas e exames.', 'A pessoa verifica canais oficiais para tirar dúvidas sobre cobertura.', 'A família anota contatos de atendimento previstos no contrato.', 'Antes de decidir, compara custos e serviços oferecidos.'], [
+                    ['O que comparar em uma cobertura de saúde?', ['Rede, serviços, custos e condições.', 'Somente a propaganda.', 'A cor do cartão.', 'A quantidade de anúncios.'], 0, 'Esses fatores ajudam a conhecer as condições do serviço.'],
+                    ['A rede de atendimento pode variar?', ['Sim; deve ser conferida nas condições atualizadas.', 'Não, todas são iguais.', 'Sim, mas não precisa verificar.', 'Não, porque não existe rede.'], 0, 'A rede e as condições dependem do produto contratado.'],
+                    ['Quem deve avaliar a contratação de um serviço de saúde para a família?', ['Os responsáveis, com informações oficiais.', 'Uma criança sozinha.', 'Um anúncio sem identificação.', 'Alguém que peça senha.'], 0, 'Os responsáveis devem estudar as condições e buscar informações confiáveis.'],
+                    ['Onde esclarecer dúvidas sobre cobertura?', ['Nos canais oficiais e documentos do serviço.', 'Em mensagens sem fonte.', 'Em comentários aleatórios.', 'Com uma promessa verbal de desconhecido.'], 0, 'Os canais oficiais são apropriados para confirmar as condições.'],
+                    ['O que uma propaganda sozinha informa?', ['Necessariamente todos os detalhes do contrato.', 'Não necessariamente; é importante ler as condições.', 'A garantia de atendimento em qualquer lugar.', 'Todas as exceções.'], 1, 'A propaganda pode resumir; o contrato apresenta condições importantes.'],
+                ]),
+                $aula('seguro-residencial', 'Proteção residencial', 'Veja coberturas e cuidados para proteger a casa e os bens.', 'Um seguro residencial pode oferecer coberturas para situações especificadas no contrato. Os eventos cobertos, limites, franquias e exclusões variam entre produtos. A família deve verificar se os bens e situações que considera importantes estão incluídos.\n\nCuidados preventivos também ajudam a proteger a residência, como manter equipamentos em boas condições e saber como agir em uma emergência. Seguro e prevenção têm funções diferentes e não eliminam todos os riscos.', ['A família confere se uma cobertura residencial inclui a situação que deseja proteger.', 'Um responsável verifica limites e franquias antes de contratar.', 'A casa mantém contatos de emergência acessíveis aos moradores.', 'A família guarda documentos importantes em local protegido.', 'Um morador lê como comunicar uma ocorrência à seguradora.'], [
+                    ['O que pode variar entre seguros residenciais?', ['Coberturas, limites, franquias e exclusões.', 'Somente o nome da seguradora.', 'A data de nascimento dos vizinhos.', 'Nada; todos os contratos são iguais.'], 0, 'As condições variam e precisam ser verificadas em cada contrato.'],
+                    ['O seguro elimina todos os riscos da casa?', ['Sim.', 'Não; prevenção continua importante.', 'Sim, desde que seja caro.', 'Não, pois nenhuma prevenção funciona.'], 1, 'Seguro não elimina riscos; medidas preventivas ainda são úteis.'],
+                    ['O que verificar sobre uma cobertura?', ['Se a situação e os bens desejados estão incluídos.', 'Somente o anúncio.', 'A cor da casa.', 'A opinião sem fonte.'], 0, 'É importante conferir se o contrato inclui a situação considerada.'],
+                    ['O que é franquia em alguns contratos?', ['Uma participação ou valor previsto nas condições em certas situações.', 'Uma cobertura ilimitada.', 'O nome de um imóvel.', 'Um rendimento.'], 0, 'A franquia é uma condição financeira que deve ser entendida no contrato.'],
+                    ['Como saber como comunicar uma ocorrência?', ['Ler as orientações e guardar os contatos oficiais.', 'Procurar qualquer perfil na internet.', 'Enviar senhas por mensagem.', 'Esperar sem consultar as regras.'], 0, 'As orientações contratuais explicam os canais e procedimentos.'],
+                ]),
+                $aula('protegendo-o-patrimonio', 'Protegendo o patrimônio', 'Combine prevenção, organização e informação para reduzir riscos.', 'Patrimônio inclui bens e recursos que têm importância para a pessoa ou família. Protegê-lo pode envolver cuidados preventivos, organização de documentos e compreensão de contratos. Seguros são uma possibilidade, mas devem ser avaliados junto com as necessidades, custos e limites da cobertura.\n\nNão existe uma proteção que impeça todos os problemas. Um plano simples pode listar bens importantes, documentos, contatos úteis e ações preventivas. Informações financeiras e documentos devem ser guardados com cuidado e compartilhados apenas com pessoas autorizadas.', ['A família mantém documentos importantes organizados e protegidos.', 'Um responsável registra os contatos úteis em caso de emergência.', 'A casa verifica equipamentos e cuidados preventivos.', 'Antes de contratar proteção, a família compara condições e custos.', 'Informações pessoais não são enviadas a desconhecidos.'], [
+                    ['O que pode fazer parte da proteção do patrimônio?', ['Prevenção, organização e compreensão de contratos.', 'Somente comprar um produto sem ler condições.', 'Compartilhar documentos publicamente.', 'Ignorar riscos e custos.'], 0, 'A proteção pode reunir diferentes cuidados e decisões informadas.'],
+                    ['Um seguro impede todos os problemas?', ['Sim, em qualquer situação.', 'Não; ele oferece somente as coberturas previstas.', 'Sim, se for divulgado por um influenciador.', 'Não, porque contratos não existem.'], 1, 'A cobertura é limitada às condições previstas, e riscos não desaparecem.'],
+                    ['Como guardar documentos importantes?', ['Em local protegido e acessível aos responsáveis.', 'Em qualquer página pública.', 'Enviando para desconhecidos.', 'Compartilhando senhas.'], 0, 'Guardar documentos com cuidado ajuda a proteger informações da família.'],
+                    ['O que avaliar ao comparar proteções?', ['Necessidade, condições, custos e limites.', 'Somente o nome mais conhecido.', 'Uma promessa de cobertura total.', 'A cor do anúncio.'], 0, 'Comparar esses aspectos ajuda a entender o que cada opção oferece.'],
+                    ['Com quem compartilhar dados e documentos pessoais?', ['Somente com pessoas autorizadas e quando necessário.', 'Com qualquer contato online.', 'Em redes sociais abertas.', 'Com quem pedir códigos por mensagem.'], 0, 'Dados pessoais devem ser protegidos e compartilhados com cuidado.'],
+                ]),
+            ],
+        ];
+    }
+
     private static function dados(): array
     {
         $dados = [
@@ -732,6 +927,17 @@ class Disciplina
             ],
         ];
 
+        $novasDisciplinas = self::disciplinasNovas();
+        $dados = array_merge($dados, [
+            'reserva-emergencia' => $novasDisciplinas['reserva-emergencia'],
+            'consumo-consciente' => $novasDisciplinas['consumo-consciente'],
+            'seguros-e-protecao' => $novasDisciplinas['seguros-e-protecao'],
+        ]);
+
+        foreach (self::conteudosNovasDisciplinas() as $slug => $conteudos) {
+            $dados[$slug]['conteudos'] = array_merge($dados[$slug]['conteudos'], $conteudos);
+        }
+
         foreach ([self::conteudosAdicionais(), self::conteudosComplementares()] as $grupo) {
             foreach ($grupo as $slug => $conteudos) {
                 if (isset($dados[$slug])) {
@@ -787,12 +993,37 @@ class Disciplina
             'selic-e-juros' => ['Ao ouvir uma notícia sobre a Selic, uma família pesquisa a explicação em um canal oficial do Banco Central.', 'Uma pessoa compara as condições de crédito oferecidas, pois as taxas podem variar entre instituições e produtos.'],
             'oferta-e-demanda' => ['Uma feira recebe menos frutas após uma semana de chuva e alguns preços mudam.', 'Em época de volta às aulas, a procura por certos materiais aumenta e as famílias pesquisam várias lojas.'],
             'crescimento-e-emprego' => ['Uma loja que recebe mais pedidos pode organizar turnos ou contratar ajuda conforme sua necessidade.', 'Uma família observa como mudanças no trabalho e na renda afetam o planejamento das despesas.'],
+            'escolhas-de-consumo' => ['Uma pessoa anota o item e o preço que deseja comprar e espera até o dia seguinte para decidir.'],
+            'como-comecar-reserva-emergencia' => ['A família escolhe uma pequena meta inicial e acompanha o valor guardado sem comprometer contas essenciais.'],
+            'introducao-a-seguros-e-protecao' => ['Um responsável confere o telefone oficial da seguradora antes de pedir orientação sobre uma cobertura.'],
+        ];
+
+        $questoesExtrasNovosTemas = [
+            'escolhas-de-consumo' => [
+                ['O que pode funcionar como gatilho de consumo?', ['Uma contagem regressiva de promoção.', 'Uma lista planejada.', 'Um orçamento mensal.', 'A comparação de preços.'], 0, 'Promoções com prazo curto podem pressionar a decisão.'],
+                ['Como decidir sobre algo não essencial?', ['Fazer uma pausa e verificar necessidade e orçamento.', 'Comprar assim que aparecer um anúncio.', 'Usar todo o limite disponível.', 'Decidir apenas pela quantidade de curtidas.'], 0, 'Uma pausa ajuda a decidir sem pressão e considerando o orçamento.'],
+            ],
+            'como-comecar-reserva-emergencia' => [
+                ['A meta da reserva deve considerar:', ['A realidade e as despesas da família.', 'O mesmo valor para todas as pessoas.', 'Uma promessa de rendimento.', 'Somente o limite de crédito.'], 0, 'A meta precisa ser compatível com a situação da família.'],
+                ['O que é importante ao escolher onde deixar a reserva?', ['Entender acesso, regras, custos e riscos.', 'Seguir qualquer anúncio.', 'Escolher sem ler condições.', 'Compartilhar senhas para pedir ajuda.'], 0, 'É importante conhecer as condições e a facilidade de acesso ao dinheiro.'],
+            ],
+            'introducao-a-seguros-e-protecao' => [
+                ['O que é uma exclusão no seguro?', ['Uma situação que não está incluída na cobertura.', 'Uma garantia de pagamento total.', 'Um desconto automático.', 'Um tipo de investimento.'], 0, 'Exclusões descrevem situações que não fazem parte da cobertura contratada.'],
+                ['O que fazer se uma condição do contrato não estiver clara?', ['Pedir explicação antes de decidir.', 'Assinar sem ler.', 'Confiar somente no anúncio.', 'Enviar senha por mensagem.'], 0, 'Entender as condições antes de contratar ajuda a tomar uma decisão informada.'],
+            ],
         ];
 
         foreach ($dados as $slug => &$disciplina) {
             foreach ($disciplina['conteudos'] as &$conteudo) {
                 $novosExemplos = $exemplosDoDiaADia[$conteudo['slug']] ?? [];
                 $conteudo['exemplos'] = array_merge($conteudo['exemplos'] ?? [], $novosExemplos);
+
+                if (isset($questoesExtrasNovosTemas[$conteudo['slug']])) {
+                    $conteudo['quiz'] = array_merge(
+                        $conteudo['quiz'] ?? [],
+                        self::questoes($questoesExtrasNovosTemas[$conteudo['slug']])
+                    );
+                }
 
                 $explicacoes = array_map(
                     static fn (array $questao): string => $questao['explicacao'],
