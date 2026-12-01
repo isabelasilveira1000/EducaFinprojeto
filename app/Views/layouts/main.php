@@ -136,13 +136,13 @@ $linkDisciplina = static function (array $d): string {
 
                 <?php if (!$logado): ?>
                     <li>
-                        <a href="<?= e(url('user/login')) ?>">
+                        <a class="ef-nav-auth ef-nav-auth-login" href="<?= e(url('user/login')) ?>">
                             <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
                             Entrar
                         </a>
                     </li>
                     <li>
-                        <a href="<?= e(url('user/create')) ?>">
+                        <a class="ef-nav-auth ef-nav-auth-register" href="<?= e(url('user/create')) ?>">
                             <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
                             Cadastrar
                         </a>
