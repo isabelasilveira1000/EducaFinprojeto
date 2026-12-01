@@ -19,6 +19,7 @@ $disciplinasMenu = \App\Models\Disciplina::all();
 $ativa = isset($disciplinaAtiva) && is_string($disciplinaAtiva)
     ? $disciplinaAtiva
     : '';
+$temaAtivo = $disciplinasMenu[$ativa] ?? null;
 
 $logado = !empty($_SESSION['user_id']);
 
@@ -65,7 +66,7 @@ $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 <body id="page-top" class="ef-body">
 
     <!-- CABEÇALHO -->
-    <header>
+    <header class="ef-site-header"<?= is_array($temaAtivo) ? ' style="--header-bg:' . e($temaAtivo['bg']) . ';--header-fg:' . e($temaAtivo['fg']) . '"' : '' ?>>
         <div class="ef-top">
 
             <a class="ef-brand" href="<?= e(url('home/index')) ?>">
