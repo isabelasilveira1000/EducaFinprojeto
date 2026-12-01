@@ -1244,3 +1244,222 @@
         font-size: 14px;
     }
 }
+
+/* =========================================
+   NOVO CABEÇALHO EDUCAFIN
+========================================= */
+
+.ef-site-header {
+    position: relative;
+    z-index: 100;
+    background: #fffdf8;
+    border-bottom: 1px solid #e8e4d9;
+    box-shadow: 0 4px 18px rgba(6, 48, 28, 0.06);
+}
+
+/* PARTE SUPERIOR */
+
+.ef-top {
+    max-width: 1500px;
+    padding: 18px 35px;
+    min-height: 88px;
+}
+
+/* LOGO E NOME */
+
+.ef-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: #073e2b !important;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    text-decoration: none;
+    transition: transform .25s ease;
+}
+
+.ef-brand:hover {
+    transform: translateY(-2px);
+    color: #0b5d3b !important;
+}
+
+.ef-logo {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(145deg, #0b6845, #063c29) !important;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(6, 48, 28, .18);
+}
+
+/* PESQUISA */
+
+.ef-top .ef-search {
+    width: min(520px, 48%);
+    height: 54px;
+    padding: 0 20px;
+    background: #fff;
+    border: 1px solid #e8e4d9;
+    border-radius: 50px;
+    box-shadow: 0 3px 10px rgba(6, 48, 28, .04);
+    transition: all .25s ease;
+}
+
+.ef-search:focus-within {
+    border-color: #0b6845;
+    box-shadow: 0 0 0 4px rgba(11, 104, 69, .09);
+}
+
+.ef-search svg {
+    color: #0b5d3b;
+    flex-shrink: 0;
+}
+
+.ef-search input {
+    font-size: .98rem;
+}
+
+.ef-search input::placeholder {
+    color: #92968f;
+}
+
+/* MENU DE NAVEGAÇÃO */
+
+.ef-nav {
+    background: #073e2b;
+    border: none !important;
+}
+
+.ef-nav ul {
+    max-width: 1500px;
+    min-height: 66px;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 35px;
+}
+
+.ef-nav a {
+    position: relative;
+    display: block;
+    padding: 11px 16px;
+    border-radius: 10px;
+    color: #edf5ef !important;
+    font-size: .94rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s ease, color .25s ease,
+                transform .25s ease;
+}
+
+.ef-nav a:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, .12);
+    transform: translateY(-2px);
+}
+
+/* ABA ATIVA */
+
+.ef-nav a.is-active {
+    color: #073e2b !important;
+    background: #f5e9bd !important;
+    font-weight: 800;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, .08);
+}
+
+.ef-nav a.is-active:hover {
+    background: #fff1c7 !important;
+}
+
+/* USUÁRIO E SAIR */
+
+.ef-nav .ef-right {
+    margin-left: auto;
+}
+
+.ef-nav .ef-right a {
+    background: rgba(255, 255, 255, .09);
+}
+
+.ef-logout {
+    margin: 0;
+}
+
+.ef-logout button {
+    border: 1px solid rgba(255,255,255,.3);
+    background: transparent;
+    color: #fff;
+    padding: 10px 17px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: .94rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.ef-logout button:hover {
+    background: #f5e9bd;
+    border-color: #f5e9bd;
+    color: #073e2b;
+}
+
+/* ANIMAÇÃO SUAVE */
+
+@keyframes efHeaderAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ef-site-header {
+    animation: efHeaderAppear .45s ease both;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .ef-top {
+        padding: 16px 20px;
+    }
+
+    .ef-nav ul {
+        padding: 10px 18px;
+        flex-wrap: wrap;
+    }
+
+    .ef-nav .ef-right {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .ef-top {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .ef-brand {
+        font-size: 1.4rem;
+    }
+
+    .ef-top .ef-search {
+        display: flex;
+        width: 100%;
+    }
+
+    .ef-nav ul {
+        gap: 5px;
+    }
+
+    .ef-nav a {
+        padding: 9px 12px;
+        font-size: .85rem;
+    }
+}
