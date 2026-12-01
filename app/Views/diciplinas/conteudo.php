@@ -123,3 +123,119 @@ $pontos = is_array($conteudo['pontos'] ?? null) ? $conteudo['pontos'] : [];
     </article>
   </main>
 </div>
+
+<script>
+document.querySelectorAll('[data-ef-quiz]').forEach(form => {
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const questoes = form.querySelectorAll('.ef-quiz-question');
+
+        let acertos = 0;
+        let erros = 0;
+
+        questoes.forEach((questao, indice) => {
+
+            const correta = questao.dataset.correct;
+            const explicacao = questao.dataset.explanation;
+
+            const selecionada = questao.querySelector('input:checked');
+
+            const feedback = questao.querySelector('.ef-quiz-feedback');
+
+            const alternativaCorreta = questao.querySelector(
+                `input[value="${correta}"]`
+            );
+
+            const textoCorreto = alternativaCorreta
+                ? alternativaCorreta.parentElement.querySelector('span').textContent
+                : '';
+
+            feedback.hidden = false;
+
+            if (selecionada.value === correta) {
+
+                acertos++;
+
+                feedback.textContent =
+                    '✓ Você acertou! Muito bem! ' + explicacao;
+
+                feedback.className = 'ef-quiz-feedback is-correct';
+
+            } else {
+
+                erros++;
+
+                feedback.textContent =
+                    '✗ Você errou! A resposta correta é: ' +
+                    textoCorreto + '. ' + explicacao;
+
+                feedback.className = 'ef-quiz-feedback is-incorrect';
+            }
+
+        });
+
+        const total = questoes.length;
+        const porcentagem = Math.round((acertos / total) * 100);
+
+        const resultado = form.querySelector('[data-ef-quiz-result]');
+
+        resultado.hidden = false;
+
+        resultado.className = 'ef-quiz-result';
+
+        let mensagem = '';
+
+        if (porcentagem === 100) {
+            mensagem = '🎉 Excelente! Você acertou todas as questões!';
+        } else if (porcentagem >= 70) {
+            mensagem = '👏 Muito bem! Você está aprendendo bastante!';
+        } else if (porcentagem >= 50) {
+            mensagem = '💚 Bom trabalho! Continue estudando para melhorar!';
+        } else {
+            mensagem = '📚 Não desanime! Revise o conteúdo e tente novamente!';
+        }
+
+        resultado.innerHTML = `
+            <div class="ef-result-icon">🏆</div>
+            <h3>Quiz finalizado!</h3>
+            <div class="ef-result-score">
+                ${acertos} <span>/ ${total}</span>
+            </div>
+            <p>Você acertou ${acertos} de ${total} questões!</p>
+            <div class="ef-result-details">
+                <span>✓ ${acertos} acertos</span>
+                <span>✗ ${erros} erros</span>
+            </div>
+            <div class="ef-result-progress">
+                <div style="width: ${porcentagem}%"></div>
+            </div>
+            <p class="ef-result-message">${mensagem}</p>
+            <p class="ef-result-percentage">${porcentagem}% de aproveitamento</p>
+        `;
+
+        resultado.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+    });
+
+    form.addEventListener('reset', function() {
+
+        form.querySelectorAll('.ef-quiz-feedback').forEach(feedback => {
+            feedback.hidden = true;
+            feedback.textContent = '';
+            feedback.className = 'ef-quiz-feedback';
+        });
+
+        const resultado = form.querySelector('[data-ef-quiz-result]');
+
+        resultado.hidden = true;
+        resultado.innerHTML = '';
+
+    });
+
+});
+</script>
