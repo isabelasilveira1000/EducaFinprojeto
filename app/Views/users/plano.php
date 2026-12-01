@@ -1,35 +1,231 @@
+
 <?php
-/** @var array<int,array{nome:string,url:string,feitos:int,total:int}> $itens Progresso por disciplina. */
-$itens = $itens ?? [];
+/** @var array<int,array<string,mixed>> $aulas */
+/** @var int $metaSemanal */
+/** @var int $totalAulas */
+/** @var int $aulasConcluidas */
+/** @var int $progresso */
+/** @var string $csrf */
+
+$aulas = $aulas ?? [];
+$metaSemanal = (int) ($metaSemanal ?? 0);
+$totalAulas = (int) ($totalAulas ?? 0);
+$aulasConcluidas = (int) ($aulasConcluidas ?? 0);
+$progresso = (int) ($progresso ?? 0);
+$csrf = $csrf ?? '';
 ?>
+
 <section class="ef-profile">
+
     <nav class="ef-crumb" aria-label="Você está em">
         <a href="<?= e(url('home/index')) ?>">Início</a> /
         <a href="<?= e(url('user/perfil')) ?>">Perfil</a> /
         <b>Plano de estudos</b>
     </nav>
 
-    <h1 class="ef-plan-title">Plano de estudos</h1>
-    <p class="ef-sub">Acompanhe o seu avanço em cada disciplina.</p>
+    <header class="ef-plan-header">
+        <span>ORGANIZE SUA JORNADA</span>
+        <h1 class="ef-plan-title">Meu plano de estudos</h1>
+        <p class="ef-sub">
+            Acompanhe suas aulas, defina suas metas e avance no seu aprendizado.
+        </p>
+    </header>
 
-    <?php if (!$itens): ?>
-        <p class="ef-none">Ainda não há disciplinas no seu plano.</p>
-    <?php else: ?>
-        <div class="ef-plan">
-            <?php foreach ($itens as $i): ?>
-                <?php $pct = $i['total'] > 0 ? (int) round($i['feitos'] / $i['total'] * 100) : 0; ?>
-                <a class="ef-plan-item" href="<?= e($i['url']) ?>">
-                    <div class="ef-plan-head">
-                        <h3><?= e($i['nome']) ?></h3>
-                        <span><?= $pct ?>%</span>
-                    </div>
-                    <div class="ef-bar" role="progressbar" aria-valuenow="<?= $pct ?>" aria-valuemin="0" aria-valuemax="100"
-                         aria-label="Progresso em <?= e($i['nome']) ?>">
-                        <i style="width:<?= $pct ?>%"></i>
-                    </div>
-                    <p><?= (int) $i['feitos'] ?> de <?= (int) $i['total'] ?> <?= $i['total'] === 1 ? 'conteúdo concluído' : 'conteúdos concluídos' ?></p>
-                </a>
-            <?php endforeach; ?>
+    <!-- PAINEL DE PROGRESSO -->
+    <div class="ef-plan-dashboard">
+
+        <div class="ef-plan-stat">
+            <span>📚</span>
+            <div>
+                <strong><?= $totalAulas ?></strong>
+                <p>Aulas adicionadas</p>
+            </div>
         </div>
-    <?php endif; ?>
+
+        <div class="ef-plan-stat">
+            <span>✓</span>
+            <div>
+                <strong><?= $aulasConcluidas ?></strong>
+                <p>Aulas concluídas</p>
+            </div>
+        </div>
+
+        <div class="ef-plan-stat">
+            <span>✦</span>
+            <div>
+                <strong><?= $progresso ?>%</strong>
+                <p>Progresso geral</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- META SEMANAL -->
+    <div class="ef-plan-goal">
+
+        <div>
+            <span>SUA META</span>
+            <h2>Quantas horas você quer estudar por semana?</h2>
+            <p>Escolha uma meta que combine com sua rotina.</p>
+        </div>
+
+        <form action="<?= e(url('plano/salvarMeta')) ?>" method="POST">
+            <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+
+            <label for="meta_semanal">Horas por semana</label>
+
+            <input
+                type="number"
+                id="meta_semanal"
+                name="meta_semanal"
+                min="1"
+                max="168"
+                value="<?= $metaSemanal > 0 ? $metaSemanal : 5 ?>"
+                required
+            >
+
+            <button type="submit" class="ef-btn">
+                Salvar minha meta
+            </button>
+        </form>
+
+    </div>
+
+    <!-- BARRA DE PROGRESSO -->
+    <div class="ef-plan-progress">
+
+        <div class="ef-plan-head">
+            <h2>Seu progresso</h2>
+            <strong><?= $aulasConcluidas ?> de <?= $totalAulas ?></strong>
+        </div>
+
+        <div
+            class="ef-bar"
+            role="progressbar"
+            aria-valuenow="<?= $progresso ?>"
+            aria-valuemin="0"
+            aria-valuemax="100"
+        >
+            <i style="width: <?= $progresso ?>%"></i>
+        </div>
+
+        <p><?= $progresso ?>% das aulas do seu plano foram concluídas.</p>
+
+    </div>
+
+    <!-- LISTA DE AULAS -->
+    <div class="ef-plan-lessons">
+
+        <div class="ef-plan-section-heading">
+            <div>
+                <span>SEU CONTEÚDO</span>
+                <h2>Minhas aulas</h2>
+            </div>
+
+            <a href="<?= e(url('home/index')) ?>" class="ef-btn">
+                + Adicionar conteúdos
+            </a>
+        </div>
+
+        <?php if (empty($aulas)): ?>
+
+            <div class="ef-none">
+                <h3>Seu plano ainda está vazio!</h3>
+                <p>
+                    Explore as disciplinas e adicione as aulas que deseja estudar.
+                </p>
+                <a href="<?= e(url('home/index')) ?>" class="ef-btn">
+                    Explorar disciplinas
+                </a>
+            </div>
+
+        <?php else: ?>
+
+            <div class="ef-plan-lesson-list">
+
+                <?php foreach ($aulas as $aula): ?>
+
+                    <article class="ef-plan-lesson">
+
+                        <div class="ef-plan-lesson-info">
+
+                            <span class="ef-plan-lesson-subject">
+                                <?= e($aula['disciplina']) ?>
+                            </span>
+
+                            <h3><?= e($aula['titulo']) ?></h3>
+
+                            <p>
+                                Tempo estimado:
+                                <?= e((string) ($aula['tempo'] ?? 'Não informado')) ?>
+                            </p>
+
+                            <?php if (!empty($aula['concluido'])): ?>
+                                <span class="ef-plan-status">
+                                    ✓ Concluída
+                                </span>
+                            <?php else: ?>
+                                <span class="ef-plan-status pending">
+                                    Em andamento
+                                </span>
+                            <?php endif; ?>
+
+                            <?php if (!empty($aula['completed_at'])): ?>
+                                <p>
+                                    Concluída em:
+                                    <?= e(date('d/m/Y', strtotime($aula['completed_at']))) ?>
+                                </p>
+                            <?php endif; ?>
+
+                        </div>
+
+                        <div class="ef-plan-lesson-actions">
+
+                            <a href="<?= e($aula['url']) ?>" class="ef-btn">
+                                Acessar aula
+                            </a>
+
+                            <?php if (!empty($aula['concluido'])): ?>
+
+                                <form action="<?= e(url('plano/reabrir/' . (int) $aula['id'])) ?>" method="POST">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <button type="submit" class="ef-plan-secondary-btn">
+                                        Reabrir aula
+                                    </button>
+                                </form>
+
+                            <?php else: ?>
+
+                                <form action="<?= e(url('plano/concluir/' . (int) $aula['id'])) ?>" method="POST">
+                                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                    <button type="submit" class="ef-plan-complete-btn">
+                                        Marcar como concluída
+                                    </button>
+                                </form>
+
+                            <?php endif; ?>
+
+                            <form
+                                action="<?= e(url('plano/remover/' . (int) $aula['id'])) ?>"
+                                method="POST"
+                                onsubmit="return confirm('Deseja remover esta aula do seu plano?');"
+                            >
+                                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                                <button type="submit" class="ef-plan-remove-btn">
+                                    Remover
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        <?php endif; ?>
+
+    </div>
+
 </section>
