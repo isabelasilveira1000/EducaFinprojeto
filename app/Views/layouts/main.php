@@ -134,6 +134,21 @@ $linkDisciplina = static function (array $d): string {
 
             <ul>
 
+                <?php if (!$logado): ?>
+                    <li>
+                        <a href="<?= e(url('user/login')) ?>">
+                            <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                            Entrar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="<?= e(url('user/create')) ?>">
+                            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                            Cadastrar
+                        </a>
+                    </li>
+                <?php endif; ?>
+
                 <!-- DISCIPLINAS -->
                 <?php foreach ($disciplinasMenu as $d): ?>
 
@@ -204,36 +219,6 @@ $linkDisciplina = static function (array $d): string {
                             </button>
 
                         </form>
-
-                    </li>
-
-                <?php else: ?>
-
-                    <!-- ENTRAR -->
-                    <li class="ef-right">
-
-                        <a href="<?= e(url('user/login')) ?>">
-
-                            <i class="fa-solid fa-right-to-bracket"
-                               aria-hidden="true"></i>
-
-                            Entrar
-
-                        </a>
-
-                    </li>
-
-                    <!-- CADASTRAR -->
-                    <li>
-
-                        <a href="<?= e(url('user/create')) ?>">
-
-                            <i class="fa-solid fa-user-plus"
-                               aria-hidden="true"></i>
-
-                            Cadastrar
-
-                        </a>
 
                     </li>
 
