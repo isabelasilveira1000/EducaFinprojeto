@@ -178,9 +178,9 @@
   .ef-auth-card h1{font-size:1.9rem}
 }
 /* ===== AULA: conceito, exemplos e quiz ===== */
-.ef-lesson{color:var(--ef-ink)}
+.ef-lesson{color:var(--ef-ink);background:color-mix(in srgb,var(--bg-i) 8%,#fff)}
 .ef-lesson-wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
-.ef-lesson-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--bg-i) 76%,white),var(--ef-bg) 78%);border-bottom:1px solid var(--ef-line)}
+.ef-lesson-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--bg-i) 18%,white),color-mix(in srgb,var(--bg-i) 8%,white));border-bottom:1px solid color-mix(in srgb,var(--fg-i) 10%,white)}
 .ef-lesson-hero .ef-lesson-wrap{padding-top:38px;padding-bottom:58px}
 .ef-lesson .ef-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:32px;font-size:.92rem}
 .ef-lesson .ef-crumb a{color:var(--ef-soft)}
@@ -193,7 +193,7 @@
 .ef-lesson-meta span{display:inline-flex;align-items:center;gap:7px}
 .ef-lesson-meta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ef-lesson-main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;padding-top:48px;padding-bottom:50px;align-items:start}
-.ef-lesson-index{position:sticky;top:24px;display:flex;flex-direction:column;gap:13px;padding:20px;background:var(--ef-card);border:1px solid var(--ef-line);border-radius:20px}
+.ef-lesson-index{position:sticky;top:24px;display:flex;flex-direction:column;gap:13px;padding:20px;background:color-mix(in srgb,var(--bg-i) 8%,white);border:1px solid color-mix(in srgb,var(--fg-i) 10%,white);border-radius:20px}
 .ef-lesson-index strong{margin-bottom:3px;font-size:.9rem}
 .ef-lesson-index a{color:var(--ef-soft);font-size:.93rem}
 .ef-lesson-index a:hover{color:var(--ef-green);text-decoration:underline}
@@ -201,18 +201,18 @@
 .ef-lesson-section{padding:0 0 42px;margin-bottom:42px;border-bottom:1px solid var(--ef-line);scroll-margin-top:24px}
 .ef-lesson-step{display:inline-block;margin-bottom:12px;color:var(--fg-i);font-size:.78rem;font-weight:800;letter-spacing:.1em}
 .ef-lesson-section h2{margin:0 0 15px;font-size:clamp(1.7rem,3vw,2.25rem);font-weight:800;letter-spacing:-.025em}
-.ef-lesson-paragraph{max-width:850px;margin:0;color:#344139;font-family:var(--ef-serif);font-size:1.2rem;line-height:1.85}
-.ef-keypoints-section{padding:26px;background:linear-gradient(135deg,var(--ef-card),color-mix(in srgb,var(--bg-i) 48%,#fff));border:1px solid var(--ef-line);border-radius:24px}
+.ef-lesson-paragraph{max-width:850px;margin:0;color:#26352d;font-family:var(--ef-serif);font-size:1.2rem;line-height:1.9}
+.ef-keypoints-section{padding:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--bg-i) 12%,white),color-mix(in srgb,var(--bg-i) 6%,white));border:1px solid color-mix(in srgb,var(--fg-i) 10%,white);border-radius:24px}
 .ef-keypoints-section h2{margin-bottom:7px}
 .ef-keypoints-intro{margin:0;color:var(--ef-soft);font-family:var(--ef-serif);font-size:1.05rem;line-height:1.6}
 .ef-keypoints-list{display:grid;gap:12px;margin:20px 0 0;padding:0;list-style:none}
 .ef-keypoints-list li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:15px 16px;border:1px solid var(--ef-line);border-radius:15px;background:rgba(255,255,255,.82);color:#344139;line-height:1.65}
 .ef-keypoint-check{display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--bg-i);color:var(--fg-i);font-size:.92rem;font-weight:900}
 .ef-example-list{display:grid;gap:14px;margin-top:22px}
-.ef-example-card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:start;padding:20px;background:var(--ef-card);border:1px solid var(--ef-line);border-radius:18px}
+.ef-example-card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:start;padding:20px;background:color-mix(in srgb,var(--bg-i) 6%,white);border:1px solid color-mix(in srgb,var(--fg-i) 10%,white);border-radius:18px}
 .ef-example-number{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--bg-i);color:var(--fg-i);font-weight:800}
 .ef-example-card p{margin:0;color:#344139;font-family:var(--ef-serif);font-size:1.08rem;line-height:1.7}
-.ef-quiz-section{padding:28px;background:var(--ef-card);border:1px solid var(--ef-line);border-radius:26px}
+.ef-quiz-section{padding:28px;background:color-mix(in srgb,var(--bg-i) 6%,white);border:1px solid color-mix(in srgb,var(--fg-i) 10%,white);border-radius:26px}
 .ef-quiz-section h2{margin-bottom:8px}
 .ef-quiz-intro{margin:0 0 26px;color:var(--ef-soft);font-family:var(--ef-serif);font-size:1.08rem;line-height:1.6}
 .ef-quiz-question{min-width:0;margin:0 0 20px;padding:20px;border:1px solid var(--ef-line);border-radius:18px}
