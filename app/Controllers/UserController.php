@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\Models\User;
 use App\Models\Disciplina;
 use App\Validators\UserValidator;
+use App\Models\StudyProgress;
 
 require_once __DIR__ . '/../Models/Disciplina.php';
 
@@ -228,4 +229,43 @@ class UserController
 
         echo $renderFile($base . 'layouts/main.php', $vars);
     }
+    public function adicionarPlano(): void
+{
+    $this->requirePost();
+    $this->checkCsrf();
+
+    $user = $this->requireLogin();
+
+    $disciplinaSlug = trim($_POST['disciplina_slug'] ?? '');
+    $conteudoSlug = trim($_POST['conteudo_slug'] ?? '');
+
+    // Confere se a aula realmente existe.
+    $resultado = Disciplina::findConteudo(
+        $disciplinaSlug,
+        $conteudoSlug
+    );
+
+    if ($resultado === null) {
+        http_response_code(404);
+        exit('Conteúdo não encontrado.');
+    }
+
+    
+    StudyProgress::adicionar(
+        (int) $user['id'],
+        $disciplinaSlug,
+        $conteudoSlug
+    );
+
+    // Volta para a aula.
+    header(
+        'Location: ' . url(
+            'disciplina/conteudo/' .
+            $disciplinaSlug . '/' .
+            $conteudoSlug
+        )
+    );
+
+    exit;
+}
 }

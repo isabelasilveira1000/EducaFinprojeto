@@ -1,133 +1,463 @@
+
 <?php
 /** @var array<string, mixed> $disciplina Disciplina atual. */
 /** @var array<string, mixed> $conteudo Aula atual. */
 
-if (!isset($disciplina, $conteudo) || !is_array($disciplina) || !is_array($conteudo)) {
+if (
+    !isset($disciplina, $conteudo) ||
+    !is_array($disciplina) ||
+    !is_array($conteudo)
+) {
     http_response_code(500);
     exit('Os dados do conteúdo não foram enviados pelo controller.');
 }
 
-$quiz = is_array($conteudo['quiz'] ?? null) ? $conteudo['quiz'] : [];
-$exemplos = is_array($conteudo['exemplos'] ?? null) ? $conteudo['exemplos'] : [];
-$pontos = is_array($conteudo['pontos'] ?? null) ? $conteudo['pontos'] : [];
+$quiz = is_array($conteudo['quiz'] ?? null)
+    ? $conteudo['quiz']
+    : [];
+
+$exemplos = is_array($conteudo['exemplos'] ?? null)
+    ? $conteudo['exemplos']
+    : [];
+
+$pontos = is_array($conteudo['pontos'] ?? null)
+    ? $conteudo['pontos']
+    : [];
+
+$disciplinaSlug = (string) ($disciplina['slug'] ?? '');
+$conteudoSlug = (string) ($conteudo['slug'] ?? '');
+
+$disciplinaNome = (string) ($disciplina['nome'] ?? 'Disciplina');
+$titulo = (string) ($conteudo['titulo'] ?? 'Conteúdo');
+$resumo = (string) ($conteudo['resumo'] ?? '');
+$tempo = (string) ($conteudo['tempo'] ?? 'Não informado');
+$nivel = (string) ($conteudo['nivel'] ?? 'Não informado');
+
+$conceito = str_replace(
+    '\\n',
+    "\n",
+    (string) ($conteudo['conceito'] ?? '')
+);
 ?>
-<div class="ef-lesson" style="--bg-i:<?= e($disciplina['bg']) ?>;--fg-i:<?= e($disciplina['fg']) ?>">
-  <header class="ef-lesson-hero">
-    <div class="ef-lesson-wrap">
-      <p class="ef-crumb">
-        <a href="<?= e(url('home/index')) ?>">Início</a>
-        <span aria-hidden="true">/</span>
-        <a href="<?= e(url('disciplina/show/' . $disciplina['slug'])) ?>"><?= e($disciplina['nome']) ?></a>
-        <span aria-hidden="true">/</span>
-        <b><?= e($conteudo['titulo']) ?></b>
-      </p>
 
-      <span class="ef-lesson-pill"><?= e($disciplina['nome']) ?></span>
-      <h1><?= e($conteudo['titulo']) ?></h1>
-      <p class="ef-lesson-intro"><?= e($conteudo['resumo']) ?></p>
+<div
+    class="ef-lesson"
+    style="--bg-i:<?= e((string) ($disciplina['bg'] ?? '#0b5d3b')) ?>;--fg-i:<?= e((string) ($disciplina['fg'] ?? '#ffffff')) ?>"
+>
 
-      <div class="ef-lesson-meta">
-        <span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <?= e($conteudo['tempo']) ?> de leitura
-        </span>
-        <span><?= e($conteudo['nivel']) ?></span>
-        <span><?= count($quiz) ?> questões no quiz</span>
-      </div>
-    </div>
-  </header>
+    <!-- CABEÇALHO DA AULA -->
 
-  <main class="ef-lesson-wrap ef-lesson-main">
-    <nav class="ef-lesson-index" aria-label="Nesta aula">
-      <strong>Nesta aula</strong>
-      <a href="#conceito">O conceito</a>
-      <?php if ($pontos !== []): ?><a href="#pontos">Pontos para lembrar</a><?php endif; ?>
-      <a href="#exemplos">Exemplos práticos</a>
-      <a href="#quiz">Quiz</a>
-    </nav>
+    <header class="ef-lesson-hero">
 
-    <article class="ef-lesson-content">
-      <section class="ef-lesson-section" id="conceito">
-        <span class="ef-lesson-step">01 · ENTENDA</span>
-        <h2>O que é esse conceito?</h2>
-        <div class="ef-lesson-paragraph"><?= nl2br(e(str_replace('\\n', "\n", (string) ($conteudo['conceito'] ?? '')))) ?></div>
-      </section>
+        <div class="ef-lesson-wrap">
 
-      <?php if ($pontos !== []): ?>
-        <section class="ef-lesson-section ef-keypoints-section" id="pontos">
-          <span class="ef-lesson-step">02 · REVISE</span>
-          <h2>Pontos para lembrar</h2>
-          <p class="ef-keypoints-intro">Ideias principais para retomar depois da leitura:</p>
-          <ul class="ef-keypoints-list">
-            <?php foreach ($pontos as $ponto): ?>
-              <li>
-                <span class="ef-keypoint-check" aria-hidden="true">✓</span>
-                <span><?= e($ponto) ?></span>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-        </section>
-      <?php endif; ?>
+            <p class="ef-crumb">
 
-      <section class="ef-lesson-section" id="exemplos">
-        <span class="ef-lesson-step">03 · VEJA NA PRÁTICA</span>
-        <h2>Exemplos do dia a dia</h2>
-        <div class="ef-example-list">
-          <?php foreach ($exemplos as $i => $exemplo): ?>
-            <div class="ef-example-card">
-              <span class="ef-example-number"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-              <p><?= e($exemplo) ?></p>
+                <a href="<?= e(url('home/index')) ?>">
+                    Início
+                </a>
+
+                <span aria-hidden="true">/</span>
+
+                <a href="<?= e(url('disciplina/show/' . $disciplinaSlug)) ?>">
+                    <?= e($disciplinaNome) ?>
+                </a>
+
+                <span aria-hidden="true">/</span>
+
+                <b><?= e($titulo) ?></b>
+
+            </p>
+
+            <span class="ef-lesson-pill">
+                <?= e($disciplinaNome) ?>
+            </span>
+
+            <h1><?= e($titulo) ?></h1>
+
+            <p class="ef-lesson-intro">
+                <?= e($resumo) ?>
+            </p>
+
+            <div class="ef-lesson-meta">
+
+                <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+
+                    <?= e($tempo) ?> de leitura
+                </span>
+
+                <span><?= e($nivel) ?></span>
+
+                <span>
+                    <?= count($quiz) ?>
+                    <?= count($quiz) === 1 ? 'questão' : 'questões' ?> no quiz
+                </span>
+
             </div>
-          <?php endforeach; ?>
+
+            <!-- ADICIONAR AO PLANO DE ESTUDOS -->
+
+            <?php if (!empty($_SESSION['user_id'])): ?>
+
+                <?php
+                $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+                ?>
+
+                <form
+                    action="<?= e(url('plano/adicionar')) ?>"
+                    method="POST"
+                    class="ef-plan-add-form"
+                >
+
+                    <input
+                        type="hidden"
+                        name="csrf"
+                        value="<?= e($_SESSION['csrf']) ?>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="disciplina_slug"
+                        value="<?= e($disciplinaSlug) ?>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="conteudo_slug"
+                        value="<?= e($conteudoSlug) ?>"
+                    >
+
+                    <button type="submit" class="ef-btn">
+                        + Adicionar ao meu plano de estudos
+                    </button>
+
+                </form>
+
+            <?php else: ?>
+
+                <a
+                    href="<?= e(url('user/login')) ?>"
+                    class="ef-btn"
+                >
+                    Entre para adicionar ao plano
+                </a>
+
+            <?php endif; ?>
+
         </div>
-      </section>
 
-      <section class="ef-lesson-section ef-quiz-section" id="quiz">
-        <span class="ef-lesson-step">04 · TESTE O QUE APRENDEU</span>
-        <h2>Hora do quiz!</h2>
-        <p class="ef-quiz-intro">Responda às questões e confira seu resultado no final. Você pode tentar novamente quantas vezes quiser.</p>
+    </header>
 
-        <?php if ($quiz !== []): ?>
-          <form class="ef-quiz-form" data-ef-quiz>
-            <?php foreach ($quiz as $i => $questao): ?>
-              <fieldset class="ef-quiz-question"
-                        data-correct="<?= (int) $questao['resposta'] ?>"
-                        data-explanation="<?= e($questao['explicacao']) ?>">
-                <legend><span><?= $i + 1 ?></span><?= e($questao['pergunta']) ?></legend>
-                <div class="ef-quiz-options">
-                  <?php foreach ($questao['opcoes'] as $j => $opcao): ?>
-                    <label class="ef-quiz-option">
-                      <input type="radio" name="questao_<?= $i ?>" value="<?= $j ?>" required>
-                      <span><?= e($opcao) ?></span>
-                    </label>
-                  <?php endforeach; ?>
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="ef-lesson-wrap ef-lesson-main">
+
+        <!-- MENU DA AULA -->
+
+        <nav class="ef-lesson-index" aria-label="Nesta aula">
+
+            <strong>Nesta aula</strong>
+
+            <a href="#conceito">
+                O conceito
+            </a>
+
+            <?php if ($pontos !== []): ?>
+
+                <a href="#pontos">
+                    Pontos para lembrar
+                </a>
+
+            <?php endif; ?>
+
+            <a href="#exemplos">
+                Exemplos práticos
+            </a>
+
+            <a href="#quiz">
+                Quiz
+            </a>
+
+        </nav>
+
+        <article class="ef-lesson-content">
+
+            <!-- 01 - CONCEITO -->
+
+            <section
+                class="ef-lesson-section"
+                id="conceito"
+            >
+
+                <span class="ef-lesson-step">
+                    01 · ENTENDA
+                </span>
+
+                <h2>
+                    O que é esse conceito?
+                </h2>
+
+                <div class="ef-lesson-paragraph">
+                    <?= nl2br(e($conceito)) ?>
                 </div>
-                <p class="ef-quiz-feedback" hidden aria-live="polite"></p>
-              </fieldset>
-            <?php endforeach; ?>
 
-            <div class="ef-quiz-actions">
-              <button class="ef-btn" type="submit">Ver meu resultado</button>
-              <button class="ef-quiz-reset" type="reset">Tentar novamente</button>
+            </section>
+
+            <!-- 02 - PONTOS PARA LEMBRAR -->
+
+            <?php if ($pontos !== []): ?>
+
+                <section
+                    class="ef-lesson-section ef-keypoints-section"
+                    id="pontos"
+                >
+
+                    <span class="ef-lesson-step">
+                        02 · REVISE
+                    </span>
+
+                    <h2>
+                        Pontos para lembrar
+                    </h2>
+
+                    <p class="ef-keypoints-intro">
+                        Ideias principais para retomar depois da leitura:
+                    </p>
+
+                    <ul class="ef-keypoints-list">
+
+                        <?php foreach ($pontos as $ponto): ?>
+
+                            <li>
+
+                                <span
+                                    class="ef-keypoint-check"
+                                    aria-hidden="true"
+                                >
+                                    ✓
+                                </span>
+
+                                <span>
+                                    <?= e((string) $ponto) ?>
+                                </span>
+
+                            </li>
+
+                        <?php endforeach; ?>
+
+                    </ul>
+
+                </section>
+
+            <?php endif; ?>
+
+            <!-- 03 - EXEMPLOS -->
+
+            <section
+                class="ef-lesson-section"
+                id="exemplos"
+            >
+
+                <span class="ef-lesson-step">
+                    03 · VEJA NA PRÁTICA
+                </span>
+
+                <h2>
+                    Exemplos do dia a dia
+                </h2>
+
+                <?php if ($exemplos !== []): ?>
+
+                    <div class="ef-example-list">
+
+                        <?php foreach ($exemplos as $i => $exemplo): ?>
+
+                            <div class="ef-example-card">
+
+                                <span class="ef-example-number">
+                                    <?= str_pad(
+                                        (string) ($i + 1),
+                                        2,
+                                        '0',
+                                        STR_PAD_LEFT
+                                    ) ?>
+                                </span>
+
+                                <p>
+                                    <?= e((string) $exemplo) ?>
+                                </p>
+
+                            </div>
+
+                        <?php endforeach; ?>
+
+                    </div>
+
+                <?php else: ?>
+
+                    <p>
+                        Ainda não há exemplos cadastrados para esta aula.
+                    </p>
+
+                <?php endif; ?>
+
+            </section>
+
+            <!-- 04 - QUIZ -->
+
+            <section
+                class="ef-lesson-section ef-quiz-section"
+                id="quiz"
+            >
+
+                <span class="ef-lesson-step">
+                    04 · TESTE O QUE APRENDEU
+                </span>
+
+                <h2>
+                    Hora do quiz!
+                </h2>
+
+                <p class="ef-quiz-intro">
+                    Responda às questões e confira seu resultado no final.
+                    Você pode tentar novamente quantas vezes quiser.
+                </p>
+
+                <?php if ($quiz !== []): ?>
+
+                    <form
+                        class="ef-quiz-form"
+                        data-ef-quiz
+                    >
+
+                        <?php foreach ($quiz as $i => $questao): ?>
+
+                            <?php
+                            $pergunta = (string) ($questao['pergunta'] ?? '');
+                            $opcoes = is_array($questao['opcoes'] ?? null)
+                                ? $questao['opcoes']
+                                : [];
+
+                            $resposta = (int) ($questao['resposta'] ?? -1);
+                            $explicacao = (string) ($questao['explicacao'] ?? '');
+                            ?>
+
+                            <fieldset
+                                class="ef-quiz-question"
+                                data-correct="<?= $resposta ?>"
+                                data-explanation="<?= e($explicacao) ?>"
+                            >
+
+                                <legend>
+
+                                    <span>
+                                        <?= $i + 1 ?>
+                                    </span>
+
+                                    <?= e($pergunta) ?>
+
+                                </legend>
+
+                                <div class="ef-quiz-options">
+
+                                    <?php foreach ($opcoes as $j => $opcao): ?>
+
+                                        <label class="ef-quiz-option">
+
+                                            <input
+                                                type="radio"
+                                                name="questao_<?= $i ?>"
+                                                value="<?= $j ?>"
+                                                required
+                                            >
+
+                                            <span>
+                                                <?= e((string) $opcao) ?>
+                                            </span>
+
+                                        </label>
+
+                                    <?php endforeach; ?>
+
+                                </div>
+
+                                <p
+                                    class="ef-quiz-feedback"
+                                    hidden
+                                    aria-live="polite"
+                                ></p>
+
+                            </fieldset>
+
+                        <?php endforeach; ?>
+
+                        <div class="ef-quiz-actions">
+
+                            <button
+                                class="ef-btn"
+                                type="submit"
+                            >
+                                Ver meu resultado
+                            </button>
+
+                            <button
+                                class="ef-quiz-reset"
+                                type="reset"
+                            >
+                                Tentar novamente
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="ef-quiz-result"
+                            data-ef-quiz-result
+                            role="status"
+                            hidden
+                        ></div>
+
+                    </form>
+
+                <?php else: ?>
+
+                    <p>
+                        Este conteúdo ainda não possui questões cadastradas.
+                    </p>
+
+                <?php endif; ?>
+
+            </section>
+
+            <!-- VOLTAR PARA A DISCIPLINA -->
+
+            <div class="ef-lesson-back">
+
+                <a href="<?= e(url('disciplina/show/' . $disciplinaSlug)) ?>">
+
+                    ← Ver todos os conteúdos de
+                    <?= e($disciplinaNome) ?>
+
+                </a>
+
             </div>
-            <p class="ef-quiz-result" data-ef-quiz-result role="status" hidden></p>
-          </form>
-        <?php else: ?>
-          <p>Este conteúdo ainda não possui questões cadastradas.</p>
-        <?php endif; ?>
-      </section>
 
-      <div class="ef-lesson-back">
-        <a href="<?= e(url('disciplina/show/' . $disciplina['slug'])) ?>">← Ver todos os conteúdos de <?= e($disciplina['nome']) ?></a>
-      </div>
-    </article>
-  </main>
+        </article>
+
+    </main>
+
 </div>
+
+<!-- FUNCIONAMENTO DO QUIZ -->
 
 <script>
 document.querySelectorAll('[data-ef-quiz]').forEach(form => {
 
     form.addEventListener('submit', function(event) {
+
         event.preventDefault();
 
         const questoes = form.querySelectorAll('.ef-quiz-question');
@@ -135,7 +465,20 @@ document.querySelectorAll('[data-ef-quiz]').forEach(form => {
         let acertos = 0;
         let erros = 0;
 
-        questoes.forEach((questao, indice) => {
+        // Verifica se todas as questões foram respondidas.
+
+        const incompleta = Array.from(questoes).some(questao => {
+            return !questao.querySelector('input:checked');
+        });
+
+        if (incompleta) {
+            alert('Responda a todas as questões antes de finalizar o quiz.');
+            return;
+        }
+
+        // Corrige as questões.
+
+        questoes.forEach(questao => {
 
             const correta = questao.dataset.correct;
             const explicacao = questao.dataset.explanation;
@@ -149,7 +492,7 @@ document.querySelectorAll('[data-ef-quiz]').forEach(form => {
             );
 
             const textoCorreto = alternativaCorreta
-                ? alternativaCorreta.parentElement.querySelector('span').textContent
+                ? alternativaCorreta.parentElement.querySelector('span').textContent.trim()
                 : '';
 
             feedback.hidden = false;
@@ -161,7 +504,8 @@ document.querySelectorAll('[data-ef-quiz]').forEach(form => {
                 feedback.textContent =
                     '✓ Você acertou! Muito bem! ' + explicacao;
 
-                feedback.className = 'ef-quiz-feedback is-correct';
+                feedback.className =
+                    'ef-quiz-feedback is-correct';
 
             } else {
 
@@ -171,48 +515,77 @@ document.querySelectorAll('[data-ef-quiz]').forEach(form => {
                     '✗ Você errou! A resposta correta é: ' +
                     textoCorreto + '. ' + explicacao;
 
-                feedback.className = 'ef-quiz-feedback is-incorrect';
+                feedback.className =
+                    'ef-quiz-feedback is-incorrect';
+
             }
 
         });
 
+        // Calcula o resultado.
+
         const total = questoes.length;
-        const porcentagem = Math.round((acertos / total) * 100);
 
-        const resultado = form.querySelector('[data-ef-quiz-result]');
-
-        resultado.hidden = false;
-
-        resultado.className = 'ef-quiz-result';
+        const porcentagem = total > 0
+            ? Math.round((acertos / total) * 100)
+            : 0;
 
         let mensagem = '';
 
         if (porcentagem === 100) {
-            mensagem = '🎉 Excelente! Você acertou todas as questões!';
+
+            mensagem = 'Excelente! Você acertou todas as questões!';
+
         } else if (porcentagem >= 70) {
-            mensagem = '👏 Muito bem! Você está aprendendo bastante!';
+
+            mensagem = ' Muito bem! Você está aprendendo bastante!';
+
         } else if (porcentagem >= 50) {
-            mensagem = '💚 Bom trabalho! Continue estudando para melhorar!';
+
+            mensagem = 'Bom trabalho! Continue estudando para melhorar!';
+
         } else {
-            mensagem = '📚 Não desanime! Revise o conteúdo e tente novamente!';
+
+            mensagem = ' Não desanime! Revise o conteúdo e tente novamente!';
+
         }
 
+        const resultado = form.querySelector(
+            '[data-ef-quiz-result]'
+        );
+
+        resultado.hidden = false;
+        resultado.className = 'ef-quiz-result';
+
         resultado.innerHTML = `
-            <div class="ef-result-icon">🏆</div>
+            <div class="ef-result-icon"></div>
+
             <h3>Quiz finalizado!</h3>
+
             <div class="ef-result-score">
                 ${acertos} <span>/ ${total}</span>
             </div>
-            <p>Você acertou ${acertos} de ${total} questões!</p>
+
+            <p>
+                Você acertou ${acertos} de ${total} questões!
+            </p>
+
             <div class="ef-result-details">
                 <span>✓ ${acertos} acertos</span>
                 <span>✗ ${erros} erros</span>
             </div>
+
             <div class="ef-result-progress">
                 <div style="width: ${porcentagem}%"></div>
             </div>
-            <p class="ef-result-message">${mensagem}</p>
-            <p class="ef-result-percentage">${porcentagem}% de aproveitamento</p>
+
+            <p class="ef-result-message">
+                ${mensagem}
+            </p>
+
+            <p class="ef-result-percentage">
+                ${porcentagem}% de aproveitamento
+            </p>
         `;
 
         resultado.scrollIntoView({
@@ -222,15 +595,21 @@ document.querySelectorAll('[data-ef-quiz]').forEach(form => {
 
     });
 
+    // Reinicia o quiz.
+
     form.addEventListener('reset', function() {
 
         form.querySelectorAll('.ef-quiz-feedback').forEach(feedback => {
+
             feedback.hidden = true;
             feedback.textContent = '';
             feedback.className = 'ef-quiz-feedback';
+
         });
 
-        const resultado = form.querySelector('[data-ef-quiz-result]');
+        const resultado = form.querySelector(
+            '[data-ef-quiz-result]'
+        );
 
         resultado.hidden = true;
         resultado.innerHTML = '';

@@ -133,9 +133,9 @@ $iniciais = mb_strtoupper(
                     <p>Acesse seu plano de estudos e continue aprendendo.</p>
                 </div>
 
-                <a href="<?= e(url('user/plano')) ?>" class="ef-profile-button">
-                    Ver plano de estudos <span>→</span>
-                </a>
+               <a href="<?= e(url('plano/index')) ?>" class="ef-profile-button">
+    Ver plano de estudos <span>→</span>
+</a>
             </div>
 
         </div>
