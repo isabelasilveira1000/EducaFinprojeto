@@ -1252,7 +1252,7 @@
 .ef-site-header {
     position: relative;
     z-index: 100;
-    background: #fffdf8;
+    background: #fff9e9;
     border-bottom: 1px solid #e8e4d9;
     box-shadow: 0 4px 18px rgba(6, 48, 28, 0.06);
 }
@@ -1363,7 +1363,7 @@
 
 .ef-nav a.is-active {
     color: #073e2b !important;
-    background: #f5e9bd !important;
+    background: #f7ecc5 !important;
     font-weight: 800;
     box-shadow: 0 3px 9px rgba(0, 0, 0, .08);
 }
