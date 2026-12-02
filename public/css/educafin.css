@@ -1976,6 +1976,16 @@
 .ef-profile-photo-button:hover{background:#0f5438}
 .ef-profile-photo-form small{color:#849087;font-size:10px}
 .ef-profile-photo-message{width:min(100%,480px);margin:10px 0 0;padding:8px 11px;border:1px solid #d7e7d7;border-radius:10px;background:#f3f8f1;color:#386b49;font-size:12px;font-weight:600;box-sizing:border-box}
+.ef-account-archive{margin-top:28px;padding:22px;border:1px solid #ead9d5;border-radius:17px;background:#fffaf8}
+.ef-account-archive-kicker{color:#987366;font-size:10px;font-weight:800;letter-spacing:1.3px}
+.ef-account-archive h3{margin:6px 0;color:#543b35;font-size:16px}
+.ef-account-archive>div>p{max-width:620px;margin:0;color:#776963;font-size:13px;line-height:1.6}
+.ef-account-archive-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ef-account-archive-form label{width:100%;color:#65534d;font-size:12px;font-weight:700}
+.ef-account-archive-form input{width:min(100%,280px);padding:10px 12px;border:1px solid #dfd1cc;border-radius:10px;background:#fff;font:inherit}
+.ef-account-archive-button{padding:10px 15px;border:1px solid #a65d4c;border-radius:10px;background:#fff;color:#8d4638;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.ef-account-archive-button:hover{background:#fff0ec}
+.ef-account-archive-message{margin:12px 0;padding:10px 12px;border:1px solid #e7cfc8;border-radius:10px;background:#fff3ef;color:#7f4439;font-size:12px;font-weight:600}
 @media(max-width:560px){.ef-profile-photo-controls{align-items:stretch;flex-direction:column}.ef-profile-photo-controls input[type=file]{width:100%}.ef-profile-photo-button{align-self:flex-start}}
 
 /* ACABAMENTO VISUAL COMPARTILHADO */
@@ -2285,12 +2295,12 @@
 .ef-study-calendar-day time{font:inherit}
 .ef-study-calendar-day.is-empty{background:transparent}
 .ef-study-calendar-day.is-studied{border-color:#d4e5d5;background:linear-gradient(145deg,#e9f3e7,#f4f7ed);color:#1b6842;font-weight:800}
-.ef-study-calendar-day.is-studied i,.ef-study-calendar-footer>span i{position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:#368258}
+.ef-study-calendar-day.is-studied>i{position:absolute;top:4px;right:4px;display:grid;width:16px;height:16px;place-items:center;border-radius:50%;background:#368258;color:#fff;font-size:10px;font-style:normal;line-height:1}
 .ef-study-calendar-day.is-today{outline:2px solid #d7bd77;outline-offset:1px}
 .ef-study-calendar-day.is-studied:hover{transform:translateY(-2px);background:#deeddc}
 .ef-study-calendar-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid #edf0e8;color:#78847b;font-size:.8rem}
 .ef-study-calendar-footer>span{position:relative;display:inline-flex;align-items:center;gap:10px}
-.ef-study-calendar-footer>span i{position:static;display:inline-block;width:8px;height:8px}
+.ef-study-calendar-footer>span i{position:static;display:inline-grid;width:15px;height:15px;place-items:center;border-radius:50%;background:#368258;color:#fff;font-size:10px;font-style:normal;line-height:1}
 .ef-study-calendar-footer strong{color:#356148;font-size:.82rem;font-weight:700}
 @media(max-width:600px){
   .ef-study-calendar{padding:20px 16px;border-radius:20px}
@@ -2298,6 +2308,6 @@
   .ef-study-calendar-nav{align-self:flex-end}
   .ef-study-calendar-weekdays,.ef-study-calendar-grid{gap:5px}
   .ef-study-calendar-day{min-height:40px;border-radius:11px;font-size:.82rem}
-  .ef-study-calendar-day.is-studied i{bottom:4px}
+  .ef-study-calendar-day.is-studied>i{top:3px;right:3px;width:14px;height:14px;font-size:9px}
   .ef-study-calendar-footer{align-items:flex-start;flex-direction:column}
 }

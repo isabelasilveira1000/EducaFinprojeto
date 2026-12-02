@@ -25,14 +25,15 @@ class User
     public static function all(): array
     {
         return Database::connect()
-            ->query('SELECT id, name, email FROM users ORDER BY name')
+            ->query('SELECT id, name, email FROM users WHERE archived_at IS NULL ORDER BY name')
             ->fetchAll();
     }
 
     public static function find(int $id): ?array
     {
         $stmt = Database::connect()->prepare(
-            'SELECT id, name, email, phone, photo, objetivo, nivel, meta_semanal FROM users WHERE id = ?'
+            'SELECT id, name, email, phone, photo, objetivo, nivel, meta_semanal
+             FROM users WHERE id = ? AND archived_at IS NULL'
         );
         $stmt->execute([$id]);
         return $stmt->fetch() ?: null;
@@ -41,7 +42,7 @@ class User
     public static function findByEmail(string $email): ?array
     {
         $stmt = Database::connect()->prepare(
-            'SELECT id, name, email, password_hash FROM users WHERE email = ?'
+            'SELECT id, name, email, password_hash, archived_at FROM users WHERE email = ?'
         );
         $stmt->execute([$email]);
         return $stmt->fetch() ?: null;
@@ -102,5 +103,14 @@ class User
     {
         $stmt = Database::connect()->prepare('UPDATE users SET meta_semanal = ? WHERE id = ?');
         $stmt->execute([$meta, $id]);
+    }
+
+    public static function arquivar(int $id): void
+    {
+        $stmt = Database::connect()->prepare(
+            'UPDATE users SET archived_at = NOW()
+             WHERE id = ? AND archived_at IS NULL'
+        );
+        $stmt->execute([$id]);
     }
 }

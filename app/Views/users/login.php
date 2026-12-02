@@ -4,6 +4,7 @@
 /** @var string $csrf Token CSRF gerado pelo controller. */
 $errors = $errors ?? [];
 $old = $old ?? [];
+$accountMessage = (string) ($accountMessage ?? '');
 ?>
 <section class="ef-auth">
     <div class="ef-auth-layout">
@@ -31,6 +32,10 @@ $old = $old ?? [];
         <span class="ef-auth-kicker">BEM-VINDA(O) DE VOLTA</span>
         <h1>Entrar</h1>
         <p class="ef-auth-lead">Acesse a sua conta para ver o seu perfil e o seu plano de estudos.</p>
+
+        <?php if ($accountMessage !== ''): ?>
+            <p class="ef-account-archive-message" role="status"><?= e($accountMessage) ?></p>
+        <?php endif; ?>
 
         <?php if (isset($errors['login'])): ?>
             <p class="ef-alert" role="alert"><?= e($errors['login']) ?></p>

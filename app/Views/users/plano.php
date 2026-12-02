@@ -158,7 +158,7 @@ $resultadosQuiz = $resultadosQuiz ?? [];
                     >
                         <time datetime="<?= e($celula['data']) ?>"><?= (int) $celula['dia'] ?></time>
                         <?php if (!empty($celula['estudou'])): ?>
-                            <i aria-hidden="true"></i>
+                            <i aria-hidden="true">✓</i>
                         <?php endif; ?>
                     </span>
                 <?php endif; ?>
@@ -166,7 +166,7 @@ $resultadosQuiz = $resultadosQuiz ?? [];
         </div>
 
         <footer class="ef-study-calendar-footer">
-            <span><i aria-hidden="true"></i> Dia com estudo</span>
+            <span><i aria-hidden="true">✓</i> Dia com estudo</span>
             <strong><?= $calendarioDiasEstudados ?> <?= $calendarioDiasEstudados === 1 ? 'dia estudado' : 'dias estudados' ?> neste mês</strong>
         </footer>
     </section>

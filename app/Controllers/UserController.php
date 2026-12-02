@@ -102,7 +102,9 @@ class UserController
             'errors' => [],
             'old' => [],
             'csrf' => $this->csrfToken(),
+            'accountMessage' => $_SESSION['account_archive_message'] ?? '',
         ]);
+        unset($_SESSION['account_archive_message']);
     }
 
     public function authenticate(): void
@@ -126,6 +128,17 @@ class UserController
             return;
         }
 
+        if (!empty($user['archived_at'])) {
+            http_response_code(403);
+            $this->render('users/login', [
+                'title' => 'Entrar',
+                'errors' => ['login' => 'Esta conta está arquivada. Seus dados foram preservados; entre em contato com quem administra o sistema para solicitar a reativação.'],
+                'old' => ['email' => $email],
+                'csrf' => $this->csrfToken(),
+            ]);
+            return;
+        }
+
         session_regenerate_id(true);
         $_SESSION['user_id'] = (int) $user['id'];
         header('Location: ' . url('user/perfil'));
@@ -143,17 +156,43 @@ class UserController
         exit;
     }
 
+    public function arquivarConta(): void
+    {
+        $this->requirePost();
+        $this->checkCsrf();
+        $user = $this->requireLogin();
+
+        $senha = (string) ($_POST['password'] ?? '');
+        $hash = User::senhaHash((int) $user['id']);
+
+        if ($hash === null || !password_verify($senha, $hash)) {
+            $_SESSION['account_archive_message'] = 'A senha não confere. A conta continua ativa.';
+            header('Location: ' . url('user/perfil'));
+            exit;
+        }
+
+        User::arquivar((int) $user['id']);
+        unset($_SESSION['user_id']);
+        session_regenerate_id(true);
+        $_SESSION['account_archive_message'] = 'Sua conta foi arquivada. Seus dados foram preservados.';
+        header('Location: ' . url('user/login'));
+        exit;
+    }
+
     public function perfil(): void
     {
         $user = $this->requireLogin();
         $photoMessage = $_SESSION['profile_photo_message'] ?? null;
         unset($_SESSION['profile_photo_message']);
+        $accountArchiveMessage = $_SESSION['account_archive_message'] ?? null;
+        unset($_SESSION['account_archive_message']);
 
         $this->render('users/perfil', [
             'title' => 'Meu perfil',
             'user' => $user,
             'csrf' => $this->csrfToken(),
             'photoMessage' => $photoMessage,
+            'accountArchiveMessage' => $accountArchiveMessage,
         ]);
     }
 

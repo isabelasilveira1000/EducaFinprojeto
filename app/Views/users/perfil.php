@@ -9,6 +9,7 @@ $telefone = (string) ($user['phone'] ?? '');
 $foto = (string) ($user['photo'] ?? '');
 $csrf = (string) ($csrf ?? '');
 $photoMessage = (string) ($photoMessage ?? '');
+$accountArchiveMessage = (string) ($accountArchiveMessage ?? '');
 
 $nomeExibicao = $nome !== '' ? $nome : 'Estudante';
 
@@ -169,6 +170,36 @@ $iniciais = mb_strtoupper(
     Ver plano de estudos <span>→</span>
 </a>
             </div>
+
+            <section class="ef-account-archive" aria-labelledby="archive-account-title">
+                <div>
+                    <span class="ef-account-archive-kicker">GERENCIAR CONTA</span>
+                    <h3 id="archive-account-title">Arquivar minha conta</h3>
+                    <p>A conta ficará inativa e não poderá entrar no site. Seus dados e seu progresso serão preservados.</p>
+                </div>
+
+                <?php if ($accountArchiveMessage !== ''): ?>
+                    <p class="ef-account-archive-message" role="status"><?= e($accountArchiveMessage) ?></p>
+                <?php endif; ?>
+
+                <form
+                    class="ef-account-archive-form"
+                    action="<?= e(url('user/arquivarConta')) ?>"
+                    method="POST"
+                    onsubmit="return confirm('Arquivar sua conta? Você será desconectado e não poderá entrar até solicitar a reativação.');"
+                >
+                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                    <label for="archive-account-password">Confirme sua senha</label>
+                    <input
+                        type="password"
+                        id="archive-account-password"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button type="submit" class="ef-account-archive-button">Arquivar conta</button>
+                </form>
+            </section>
 
         </div>
     </div>
