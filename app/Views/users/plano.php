@@ -171,6 +171,29 @@ $resultadosQuiz = $resultadosQuiz ?? [];
         </footer>
     </section>
 
+    <script>
+        (() => {
+            const calendar = document.querySelector('.ef-study-calendar');
+            const navigation = calendar?.querySelector('.ef-study-calendar-nav');
+            if (!calendar || !navigation) return;
+
+            navigation.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    const direction = link.getAttribute('aria-label') === 'Mês anterior'
+                        ? 'previous'
+                        : 'next';
+                    sessionStorage.setItem('ef-calendar-month-direction', direction);
+                });
+            });
+
+            const direction = sessionStorage.getItem('ef-calendar-month-direction');
+            if (direction) {
+                sessionStorage.removeItem('ef-calendar-month-direction');
+                calendar.classList.add(`is-entering-${direction}`);
+            }
+        })();
+    </script>
+
     <section class="ef-plan-progress" aria-labelledby="quiz-results-title">
         <div class="ef-plan-head">
             <h2 id="quiz-results-title">Resultados dos quizzes</h2>
