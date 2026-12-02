@@ -126,6 +126,19 @@ $linkDisciplina = static function (array $d): string {
 
             </form>
 
+            <?php if (!$logado): ?>
+                <div class="ef-top-auth" aria-label="Acesso à conta">
+                    <a class="ef-top-auth-login" href="<?= e(url('user/login')) ?>">
+                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                        Entrar
+                    </a>
+                    <a class="ef-top-auth-register" href="<?= e(url('user/create')) ?>">
+                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                        Cadastrar
+                    </a>
+                </div>
+            <?php endif; ?>
+
         </div>
 
 
@@ -133,21 +146,6 @@ $linkDisciplina = static function (array $d): string {
         <nav class="ef-nav" aria-label="Menu principal">
 
             <ul>
-
-                <?php if (!$logado): ?>
-                    <li>
-                        <a class="ef-nav-auth ef-nav-auth-login" href="<?= e(url('user/login')) ?>">
-                            <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
-                            Entrar
-                        </a>
-                    </li>
-                    <li>
-                        <a class="ef-nav-auth ef-nav-auth-register" href="<?= e(url('user/create')) ?>">
-                            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
-                            Cadastrar
-                        </a>
-                    </li>
-                <?php endif; ?>
 
                 <!-- DISCIPLINAS -->
                 <?php foreach ($disciplinasMenu as $d): ?>
