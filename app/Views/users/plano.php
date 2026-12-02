@@ -21,6 +21,7 @@ $calendarioMes = (string) ($calendarioMes ?? '');
 $calendarioDiasEstudados = (int) ($calendarioDiasEstudados ?? 0);
 $calendarioUrlAnterior = (string) ($calendarioUrlAnterior ?? '');
 $calendarioUrlSeguinte = $calendarioUrlSeguinte ?? null;
+$resultadosQuiz = $resultadosQuiz ?? [];
 ?>
 
 <section class="ef-profile">
@@ -168,6 +169,35 @@ $calendarioUrlSeguinte = $calendarioUrlSeguinte ?? null;
             <span><i aria-hidden="true"></i> Dia com estudo</span>
             <strong><?= $calendarioDiasEstudados ?> <?= $calendarioDiasEstudados === 1 ? 'dia estudado' : 'dias estudados' ?> neste mês</strong>
         </footer>
+    </section>
+
+    <section class="ef-plan-progress" aria-labelledby="quiz-results-title">
+        <div class="ef-plan-head">
+            <h2 id="quiz-results-title">Resultados dos quizzes</h2>
+        </div>
+        <?php if ($resultadosQuiz === []): ?>
+            <p>Quando você finalizar um quiz, sua pontuação aparecerá aqui.</p>
+        <?php else: ?>
+            <div class="ef-plan-lesson-list">
+                <?php foreach (array_slice($resultadosQuiz, 0, 10) as $resultadoQuiz): ?>
+                    <?php
+                    $dadosQuiz = \App\Models\Disciplina::findConteudo(
+                        (string) $resultadoQuiz['disciplina'],
+                        (string) $resultadoQuiz['conteudo']
+                    );
+                    ?>
+                    <article class="ef-plan-lesson">
+                        <div class="ef-plan-lesson-info">
+                            <span class="ef-plan-lesson-subject">
+                                <?= e($dadosQuiz['disciplina']['nome'] ?? (string) $resultadoQuiz['disciplina']) ?>
+                            </span>
+                            <h3><?= e($dadosQuiz['conteudo']['titulo'] ?? (string) $resultadoQuiz['conteudo']) ?></h3>
+                            <p><?= (int) $resultadoQuiz['acertos'] ?> de <?= (int) $resultadoQuiz['total'] ?> respostas corretas · <?= e(date('d/m/Y H:i', strtotime((string) $resultadoQuiz['criado_em']))) ?></p>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
     </section>
 
     <!-- LISTA DE AULAS -->

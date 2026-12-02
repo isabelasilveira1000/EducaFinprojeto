@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Models\Disciplina;
 use App\Models\StudyProgress;
 use App\Models\StudyActivity;
+use App\Models\QuizResultado;
 
 class PlanoController extends BaseController
 {
@@ -86,6 +87,7 @@ class PlanoController extends BaseController
             : null;
 
         $registros = StudyProgress::allByUser((int) $user['id']);
+        $resultadosQuiz = QuizResultado::allByUser((int) $user['id']);
 
         // Organiza os conteúdos disponíveis por disciplina.
         $disciplinas = Disciplina::all();
@@ -142,6 +144,7 @@ class PlanoController extends BaseController
             'title' => 'Meu plano de estudos',
             'user' => $user,
             'aulas' => $aulas,
+            'resultadosQuiz' => $resultadosQuiz,
             'metaSemanal' => (int) ($user['meta_semanal'] ?? 0),
             'totalAulas' => $total,
             'aulasConcluidas' => $feitos,
@@ -214,6 +217,7 @@ class PlanoController extends BaseController
             return;
         }
 
+        $acertos = 0;
         foreach ($questoes as $indice => $questao) {
             $resposta = filter_var(
                 $_POST['questao_' . $indice] ?? null,
@@ -227,7 +231,19 @@ class PlanoController extends BaseController
                 echo json_encode(['ok' => false, 'message' => 'Finalize todas as questões do quiz.']);
                 return;
             }
+
+            if ($resposta === (int) ($questao['resposta'] ?? -1)) {
+                $acertos++;
+            }
         }
+
+        QuizResultado::registrar(
+            (int) $user['id'],
+            $disciplinaSlug,
+            $conteudoSlug,
+            $acertos,
+            count($questoes)
+        );
 
         StudyProgress::concluirConteudo(
             (int) $user['id'],

@@ -39,8 +39,8 @@ class StudyProgress
     ): void {
         $stmt = Database::connect()->prepare(
             'INSERT IGNORE INTO study_progress
-             (user_id, disciplina_slug, conteudo_slug)
-             VALUES (?, ?, ?)'
+             (user_id, disciplina_slug, conteudo_slug, completed_at)
+             VALUES (?, ?, ?, NULL)'
         );
 
         $stmt->execute([
