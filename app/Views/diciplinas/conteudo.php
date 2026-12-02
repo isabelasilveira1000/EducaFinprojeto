@@ -131,7 +131,7 @@ $conceito = str_replace(
                         value="<?= e($conteudoSlug) ?>"
                     >
 
-                    <button type="submit" class="ef-btn">
+                    <button type="submit" class="ef-btn ef-lesson-plan-btn">
                         + Adicionar ao meu plano de estudos
                     </button>
 
@@ -141,7 +141,7 @@ $conceito = str_replace(
 
                 <a
                     href="<?= e(url('user/login')) ?>"
-                    class="ef-btn"
+                    class="ef-btn ef-lesson-plan-btn"
                 >
                     Entre para adicionar ao plano
                 </a>

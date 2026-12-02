@@ -206,6 +206,9 @@
 .ef-lesson-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;color:var(--ef-soft);font-size:.92rem}
 .ef-lesson-meta span{display:inline-flex;align-items:center;gap:7px}
 .ef-lesson-meta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ef-plan-add-form{margin-top:22px}
+.ef-lesson-plan-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:22px;padding:13px 24px;color:#fff!important;line-height:1.35;text-align:center;text-decoration:none;white-space:normal}
+.ef-plan-add-form .ef-lesson-plan-btn{margin-top:0}
 .ef-lesson-main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;padding-top:48px;padding-bottom:50px;align-items:start}
 .ef-lesson-index{position:sticky;top:24px;display:flex;flex-direction:column;gap:13px;padding:20px;background:color-mix(in srgb,var(--bg-i) 8%,white);border:1px solid color-mix(in srgb,var(--fg-i) 10%,white);border-radius:20px}
 .ef-lesson-index strong{margin-bottom:3px;font-size:.9rem}
