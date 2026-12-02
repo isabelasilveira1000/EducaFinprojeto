@@ -4,6 +4,18 @@ namespace App\Models;
 
 class StudyProgress
 {
+    public static function findForUser(int $id, int $userId): ?array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT disciplina_slug, conteudo_slug
+             FROM study_progress
+             WHERE id = ? AND user_id = ?'
+        );
+
+        $stmt->execute([$id, $userId]);
+        return $stmt->fetch() ?: null;
+    }
+
     // Busca todas as aulas adicionadas pelo usuário.
     public static function allByUser(int $userId): array
     {

@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use App\Models\Disciplina;
+use App\Models\StudyActivity;
 
 require_once __DIR__ . '/../Models/Disciplina.php';
 
@@ -35,6 +38,14 @@ class DisciplinaController extends BaseController
         if ($resultado === null) {
             http_response_code(404);
             exit('Conteúdo não encontrado. Verifique o endereço e tente novamente.');
+        }
+
+        $userId = (int) ($_SESSION['user_id'] ?? 0);
+        if ($userId > 0) {
+            StudyActivity::registrar(
+                $userId,
+                (new DateTimeImmutable('now', new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d')
+            );
         }
 
         $disciplina = $resultado['disciplina'];

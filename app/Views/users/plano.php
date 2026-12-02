@@ -16,6 +16,11 @@ $progresso = (int) ($progresso ?? 0);
 $csrf = $csrf ?? '';
 $partesNome = preg_split('/\s+/', trim((string) ($user['name'] ?? ''))) ?: [];
 $primeiroNome = $partesNome[0] ?? 'estudante';
+$calendarioDias = $calendarioDias ?? [];
+$calendarioMes = (string) ($calendarioMes ?? '');
+$calendarioDiasEstudados = (int) ($calendarioDiasEstudados ?? 0);
+$calendarioUrlAnterior = (string) ($calendarioUrlAnterior ?? '');
+$calendarioUrlSeguinte = $calendarioUrlSeguinte ?? null;
 ?>
 
 <section class="ef-profile">
@@ -115,6 +120,55 @@ $primeiroNome = $partesNome[0] ?? 'estudante';
         <p><?= $progresso ?>% das aulas do seu plano foram concluídas.</p>
 
     </div>
+
+    <!-- CALENDÁRIO DE ESTUDOS -->
+    <section class="ef-study-calendar" aria-labelledby="study-calendar-title">
+        <header class="ef-study-calendar-header">
+            <div>
+                <span class="ef-study-calendar-kicker">SEU RITMO</span>
+                <h2 id="study-calendar-title">Dias de estudo</h2>
+                <p>Os dias em que você concluiu uma aula ou um quiz ficam marcados aqui.</p>
+            </div>
+
+            <nav class="ef-study-calendar-nav" aria-label="Mudar mês do calendário">
+                <a href="<?= e($calendarioUrlAnterior) ?>" aria-label="Mês anterior">‹</a>
+                <strong><?= e($calendarioMes) ?></strong>
+                <?php if (is_string($calendarioUrlSeguinte) && $calendarioUrlSeguinte !== ''): ?>
+                    <a href="<?= e($calendarioUrlSeguinte) ?>" aria-label="Próximo mês">›</a>
+                <?php else: ?>
+                    <span aria-hidden="true">›</span>
+                <?php endif; ?>
+            </nav>
+        </header>
+
+        <div class="ef-study-calendar-weekdays" aria-hidden="true">
+            <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span>
+            <span>Sex</span><span>Sáb</span><span>Dom</span>
+        </div>
+
+        <div class="ef-study-calendar-grid" role="group" aria-label="<?= e('Calendário de ' . $calendarioMes) ?>">
+            <?php foreach ($calendarioDias as $celula): ?>
+                <?php if ($celula === null): ?>
+                    <span class="ef-study-calendar-day is-empty" aria-hidden="true"></span>
+                <?php else: ?>
+                    <span
+                        class="ef-study-calendar-day<?= !empty($celula['estudou']) ? ' is-studied' : '' ?><?= !empty($celula['hoje']) ? ' is-today' : '' ?>"
+                        aria-label="Dia <?= (int) $celula['dia'] ?><?= !empty($celula['estudou']) ? ', estudado' : '' ?>"
+                    >
+                        <time datetime="<?= e($celula['data']) ?>"><?= (int) $celula['dia'] ?></time>
+                        <?php if (!empty($celula['estudou'])): ?>
+                            <i aria-hidden="true"></i>
+                        <?php endif; ?>
+                    </span>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </div>
+
+        <footer class="ef-study-calendar-footer">
+            <span><i aria-hidden="true"></i> Dia com estudo</span>
+            <strong><?= $calendarioDiasEstudados ?> <?= $calendarioDiasEstudados === 1 ? 'dia estudado' : 'dias estudados' ?> neste mês</strong>
+        </footer>
+    </section>
 
     <!-- LISTA DE AULAS -->
     <div class="ef-plan-lessons">

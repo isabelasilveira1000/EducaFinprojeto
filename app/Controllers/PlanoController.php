@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use App\Models\User;
 use App\Models\Disciplina;
 use App\Models\StudyProgress;
+use App\Models\StudyActivity;
 
 class PlanoController extends BaseController
 {
@@ -14,6 +17,73 @@ class PlanoController extends BaseController
     public function index(): void
     {
         $user = $this->requireLogin();
+
+        $fusoHorario = new DateTimeZone('America/Sao_Paulo');
+        $hoje = new DateTimeImmutable('today', $fusoHorario);
+        $mesAtual = $hoje->modify('first day of this month');
+        $mesSolicitado = (string) ($_GET['mes'] ?? '');
+        $mesSelecionado = null;
+
+        if (preg_match('/^\d{4}-\d{2}$/', $mesSolicitado)) {
+            $mesSelecionado = DateTimeImmutable::createFromFormat(
+                '!Y-m-d',
+                $mesSolicitado . '-01',
+                $fusoHorario
+            ) ?: null;
+
+            if ($mesSelecionado?->format('Y-m') !== $mesSolicitado) {
+                $mesSelecionado = null;
+            }
+        }
+
+        $mesSelecionado ??= $mesAtual;
+        if ($mesSelecionado > $mesAtual) {
+            $mesSelecionado = $mesAtual;
+        }
+
+        $inicioMes = $mesSelecionado->modify('first day of this month');
+        $inicioProximoMes = $inicioMes->modify('+1 month');
+        $diasEstudados = StudyActivity::diasNoMes(
+            (int) $user['id'],
+            $inicioMes->format('Y-m-d'),
+            $inicioProximoMes->format('Y-m-d')
+        );
+        $diasEstudadosMapa = array_fill_keys($diasEstudados, true);
+
+        $celulasCalendario = array_fill(0, (int) $inicioMes->format('N') - 1, null);
+        $quantidadeDias = (int) $inicioMes->format('t');
+        for ($dia = 1; $dia <= $quantidadeDias; $dia++) {
+            $dataDia = $inicioMes->setDate(
+                (int) $inicioMes->format('Y'),
+                (int) $inicioMes->format('n'),
+                $dia
+            );
+            $chaveDia = $dataDia->format('Y-m-d');
+            $celulasCalendario[] = [
+                'dia' => $dia,
+                'data' => $chaveDia,
+                'estudou' => isset($diasEstudadosMapa[$chaveDia]),
+                'hoje' => $chaveDia === $hoje->format('Y-m-d'),
+            ];
+        }
+        while (count($celulasCalendario) % 7 !== 0) {
+            $celulasCalendario[] = null;
+        }
+
+        $nomesMeses = [
+            1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março',
+            4 => 'Abril', 5 => 'Maio', 6 => 'Junho',
+            7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro',
+            10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro',
+        ];
+        $tituloMes = $nomesMeses[(int) $inicioMes->format('n')] .
+            ' de ' . $inicioMes->format('Y');
+        $urlMesAnterior = url(
+            'plano/index?mes=' . $inicioMes->modify('-1 month')->format('Y-m')
+        );
+        $urlMesSeguinte = $inicioMes < $mesAtual
+            ? url('plano/index?mes=' . $inicioProximoMes->format('Y-m'))
+            : null;
 
         $registros = StudyProgress::allByUser((int) $user['id']);
 
@@ -78,6 +148,11 @@ class PlanoController extends BaseController
             'progresso' => $total > 0
                 ? (int) round($feitos / $total * 100)
                 : 0,
+            'calendarioDias' => $celulasCalendario,
+            'calendarioMes' => $tituloMes,
+            'calendarioDiasEstudados' => count($diasEstudados),
+            'calendarioUrlAnterior' => $urlMesAnterior,
+            'calendarioUrlSeguinte' => $urlMesSeguinte,
             'csrf' => $this->csrfToken(),
         ]);
     }
@@ -123,17 +198,45 @@ class PlanoController extends BaseController
         $disciplinaSlug = trim($_POST['disciplina_slug'] ?? '');
         $conteudoSlug = trim($_POST['conteudo_slug'] ?? '');
 
-        if (Disciplina::findConteudo($disciplinaSlug, $conteudoSlug) === null) {
+        $resultado = Disciplina::findConteudo($disciplinaSlug, $conteudoSlug);
+        if ($resultado === null) {
             http_response_code(404);
             header('Content-Type: application/json; charset=utf-8');
             echo json_encode(['ok' => false, 'message' => 'Conteúdo não encontrado.']);
             return;
         }
 
+        $questoes = $resultado['conteudo']['quiz'] ?? [];
+        if (!is_array($questoes) || $questoes === []) {
+            http_response_code(422);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['ok' => false, 'message' => 'Este conteúdo não possui quiz.']);
+            return;
+        }
+
+        foreach ($questoes as $indice => $questao) {
+            $resposta = filter_var(
+                $_POST['questao_' . $indice] ?? null,
+                FILTER_VALIDATE_INT
+            );
+            $opcoes = $questao['opcoes'] ?? [];
+
+            if ($resposta === false || !is_array($opcoes) || !array_key_exists($resposta, $opcoes)) {
+                http_response_code(422);
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode(['ok' => false, 'message' => 'Finalize todas as questões do quiz.']);
+                return;
+            }
+        }
+
         StudyProgress::concluirConteudo(
             (int) $user['id'],
             $disciplinaSlug,
             $conteudoSlug
+        );
+        StudyActivity::registrar(
+            (int) $user['id'],
+            (new DateTimeImmutable('now', new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d')
         );
 
         header('Content-Type: application/json; charset=utf-8');
@@ -153,10 +256,16 @@ class PlanoController extends BaseController
             exit('Aula inválida.');
         }
 
-        StudyProgress::concluir(
-            (int) $id,
-            (int) $user['id']
-        );
+        $userId = (int) $user['id'];
+        $registro = StudyProgress::findForUser((int) $id, $userId);
+
+        if ($registro !== null) {
+            StudyProgress::concluir((int) $id, $userId);
+            StudyActivity::registrar(
+                $userId,
+                (new DateTimeImmutable('now', new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d')
+            );
+        }
 
         header('Location: ' . url('plano/index'));
         exit;
