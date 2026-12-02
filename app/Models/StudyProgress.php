@@ -20,15 +20,10 @@ class StudyProgress
     public static function allByUser(int $userId): array
     {
         $stmt = Database::connect()->prepare(
-            'SELECT sp.id, sp.disciplina_slug, sp.conteudo_slug,
-                    p.concluido_em AS completed_at
-             FROM study_progress sp
-             LEFT JOIN progresso p
-               ON p.user_id = sp.user_id
-              AND p.disciplina = sp.disciplina_slug
-              AND p.conteudo = sp.conteudo_slug
-             WHERE sp.user_id = ?
-             ORDER BY sp.id DESC'
+            'SELECT id, disciplina_slug, conteudo_slug, completed_at
+             FROM study_progress
+             WHERE user_id = ?
+             ORDER BY id DESC'
         );
 
         $stmt->execute([$userId]);
@@ -55,20 +50,17 @@ class StudyProgress
         ]);
     }
 
-    // Marca a aula como concluída na tabela de progresso.
+    // Marca a aula como concluída.
     public static function concluir(int $id, int $userId): void
     {
-        $registro = self::findForUser($id, $userId);
-        if ($registro !== null) {
-            self::registrarConclusao(
-                $userId,
-                $registro['disciplina_slug'],
-                $registro['conteudo_slug']
-            );
-        }
+        $stmt = Database::connect()->prepare(
+            'UPDATE study_progress SET completed_at = NOW()
+             WHERE id = ? AND user_id = ?'
+        );
+        $stmt->execute([$id, $userId]);
     }
 
-    // Adiciona ao plano e registra a conclusão do quiz em progresso.
+    // Adiciona ao plano e marca como concluído após finalizar o quiz.
     public static function concluirConteudo(
         int $userId,
         string $disciplinaSlug,
@@ -77,8 +69,8 @@ class StudyProgress
         $stmt = Database::connect()->prepare(
             'INSERT INTO study_progress
              (user_id, disciplina_slug, conteudo_slug, completed_at)
-             VALUES (?, ?, ?, NULL)
-             ON DUPLICATE KEY UPDATE disciplina_slug = VALUES(disciplina_slug)'
+             VALUES (?, ?, ?, NOW())
+             ON DUPLICATE KEY UPDATE completed_at = NOW()'
         );
 
         $stmt->execute([
@@ -87,7 +79,6 @@ class StudyProgress
             $conteudoSlug,
         ]);
 
-        self::registrarConclusao($userId, $disciplinaSlug, $conteudoSlug);
     }
 
     // Reabre uma aula concluída.
@@ -99,14 +90,10 @@ class StudyProgress
         }
 
         $stmt = Database::connect()->prepare(
-            'DELETE FROM progresso
-             WHERE user_id = ? AND disciplina = ? AND conteudo = ?'
+            'UPDATE study_progress SET completed_at = NULL
+             WHERE id = ? AND user_id = ?'
         );
-        $stmt->execute([
-            $userId,
-            $registro['disciplina_slug'],
-            $registro['conteudo_slug'],
-        ]);
+        $stmt->execute([$id, $userId]);
     }
 
     // Remove uma aula do plano.
@@ -118,34 +105,10 @@ class StudyProgress
         }
 
         $stmt = Database::connect()->prepare(
-            'DELETE FROM progresso
-             WHERE user_id = ? AND disciplina = ? AND conteudo = ?'
-        );
-        $stmt->execute([
-            $userId,
-            $registro['disciplina_slug'],
-            $registro['conteudo_slug'],
-        ]);
-
-        $stmt = Database::connect()->prepare(
             'DELETE FROM study_progress
              WHERE id = ? AND user_id = ?'
         );
 
         $stmt->execute([$id, $userId]);
-    }
-
-    private static function registrarConclusao(
-        int $userId,
-        string $disciplinaSlug,
-        string $conteudoSlug
-    ): void {
-        $stmt = Database::connect()->prepare(
-            'INSERT INTO progresso (user_id, disciplina, conteudo, concluido_em)
-             VALUES (?, ?, ?, NOW())
-             ON DUPLICATE KEY UPDATE concluido_em = NOW()'
-        );
-
-        $stmt->execute([$userId, $disciplinaSlug, $conteudoSlug]);
     }
 }
