@@ -29,13 +29,12 @@ $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 // Gera o endereço da primeira aula de cada disciplina.
 $linkDisciplina = static function (array $d): string {
     $slug = (string) ($d['slug'] ?? '');
-    $conteudos = $d['conteudos'] ?? [];
 
-    if ($slug === '' || !is_array($conteudos) || empty($conteudos[0]['slug'])) {
+    if ($slug === '') {
         return url('home/index');
     }
 
-    return url('disciplina/conteudo/' . $slug . '/' . $conteudos[0]['slug']);
+    return url('disciplina/show/' . $slug);
 };
 ?>
 
