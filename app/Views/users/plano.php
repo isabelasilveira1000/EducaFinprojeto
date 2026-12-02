@@ -6,6 +6,7 @@
 /** @var int $aulasConcluidas */
 /** @var int $progresso */
 /** @var string $csrf */
+/** @var array<string,mixed> $user */
 
 $aulas = $aulas ?? [];
 $metaSemanal = (int) ($metaSemanal ?? 0);
@@ -13,6 +14,8 @@ $totalAulas = (int) ($totalAulas ?? 0);
 $aulasConcluidas = (int) ($aulasConcluidas ?? 0);
 $progresso = (int) ($progresso ?? 0);
 $csrf = $csrf ?? '';
+$partesNome = preg_split('/\s+/', trim((string) ($user['name'] ?? ''))) ?: [];
+$primeiroNome = $partesNome[0] ?? 'estudante';
 ?>
 
 <section class="ef-profile">
@@ -24,7 +27,7 @@ $csrf = $csrf ?? '';
     </nav>
 
     <header class="ef-plan-header">
-        <span>ORGANIZE SUA JORNADA</span>
+        <span class="ef-plan-welcome">Bem-vindo, <?= e($primeiroNome) ?>!</span>
         <h1 class="ef-plan-title">Meu plano de estudos</h1>
         <p class="ef-sub">
             Acompanhe suas aulas, defina suas metas e avance no seu aprendizado.

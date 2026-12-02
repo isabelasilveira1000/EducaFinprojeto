@@ -2140,6 +2140,7 @@
 .ef-plan-header:after{right:-48px;top:-212px;width:360px;height:360px;border-color:rgba(255,255,255,.19);box-shadow:0 0 0 34px rgba(255,255,255,.045),0 0 0 70px rgba(255,255,255,.025)}
 .ef-plan-header>*{position:relative;z-index:1}
 .ef-plan-header>span{padding:8px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.09);color:#e2d29a;font-size:.68rem;letter-spacing:.16em}
+.ef-plan-header .ef-plan-welcome{padding:8px 13px;color:#f2dda0;font-family:var(--ef-serif);font-size:1rem;font-weight:600;letter-spacing:0;text-transform:none}
 .ef-plan-title{margin:17px 0 10px;font-size:clamp(2.3rem,5vw,3.3rem);line-height:1.05}
 .ef-plan-header .ef-sub{max-width:590px;font-size:1.12rem}
 .ef-plan-dashboard{gap:16px;margin:18px 0 24px}
