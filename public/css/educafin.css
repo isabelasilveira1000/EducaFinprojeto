@@ -2201,3 +2201,69 @@
   .ef-plan-lesson-actions{width:100%;min-width:0}
   .ef-plan-head{align-items:flex-start}
 }
+
+/* ENTRADA E CADASTRO */
+.ef-auth{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 8% 20%,rgba(210,232,213,.68),transparent 34rem),
+    radial-gradient(ellipse at 92% 82%,rgba(238,222,177,.32),transparent 31rem),
+    #f8f8f1;
+}
+.ef-auth-layout{width:min(1100px,100%);gap:28px}
+.ef-auth-art{
+  min-height:600px;
+  padding:clamp(30px,4vw,48px);
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:32px;
+  background:linear-gradient(145deg,#176b48 0%,#104a34 52%,#0b3829 100%);
+  box-shadow:0 24px 55px rgba(10,57,39,.2);
+}
+.ef-auth-art:before{position:absolute;left:-140px;bottom:-190px;width:390px;height:390px;border:1px solid rgba(235,211,143,.3);border-radius:50%;box-shadow:0 0 0 26px rgba(235,211,143,.045),0 0 0 58px rgba(255,255,255,.025);content:"";pointer-events:none}
+.ef-auth-art-tag{align-self:flex-start;padding:9px 13px;border:1px solid rgba(255,255,255,.19);border-radius:999px;background:rgba(255,255,255,.08);color:#efdda6;font-size:.68rem;letter-spacing:.15em}
+.ef-auth-illustration{margin-top:28px;margin-bottom:18px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.12))}
+.ef-auth-art h2{max-width:410px;font-family:var(--ef-serif);font-size:clamp(2rem,3.4vw,2.8rem);font-weight:600;letter-spacing:-.035em;line-height:1.08}
+.ef-auth-art>p{position:relative;z-index:1;max-width:390px;color:rgba(255,255,255,.82);font-family:var(--ef-serif);font-size:1.1rem;line-height:1.7}
+.ef-auth-art-note{margin-top:24px;font-size:.72rem;letter-spacing:.09em;color:#e9d28d}
+.ef-auth-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(31,77,52,.12);
+  border-radius:32px;
+  background:linear-gradient(150deg,#fffefa 0%,#fff 58%,#f8faf4 100%);
+  box-shadow:0 25px 58px rgba(20,58,39,.12),0 3px 10px rgba(20,58,39,.04);
+}
+.ef-auth-card:before{position:absolute;z-index:-1;right:-110px;top:-145px;width:270px;height:270px;border:1px solid rgba(218,195,129,.25);border-radius:50%;box-shadow:0 0 0 25px rgba(218,195,129,.055),0 0 0 52px rgba(18,103,67,.025);content:"";pointer-events:none}
+.ef-auth-card h1{font-family:var(--ef-serif);font-size:clamp(2.3rem,4vw,2.8rem);font-weight:600;letter-spacing:-.045em}
+.ef-auth-kicker{padding:7px 11px;border:1px solid #e9e2ca;border-radius:999px;background:#f8f4e6;color:#7b6935;font-size:.67rem;letter-spacing:.14em}
+.ef-auth-lead{max-width:35em;font-size:1.05rem}
+.ef-auth-card form{margin-top:18px}
+.ef-auth-card .ef-field{margin-bottom:19px}
+.ef-auth-card .ef-field label{margin-bottom:7px;color:#30483a;font-size:.88rem}
+.ef-auth-card .ef-field input{height:54px;padding:0 16px;border:1px solid #dfe6dc;border-radius:14px;background:rgba(250,251,247,.85);box-shadow:inset 0 1px 2px rgba(20,58,39,.025);font-size:.94rem}
+.ef-auth-card .ef-field input:hover{border-color:#b8cdb8}
+.ef-auth-card .ef-field input:focus{border-color:#6ea17b;background:#fff;box-shadow:0 0 0 4px rgba(31,115,72,.11)}
+.ef-auth-card .ef-field.has-error input{border-color:#c87369;box-shadow:0 0 0 4px rgba(180,35,24,.08)}
+.ef-auth-card .ef-error,.ef-auth-card .ef-alert{padding:10px 12px;border:1px solid #f0d1cb;border-radius:11px;background:#fff4f1;color:#9c443a;font-size:.84rem}
+.ef-auth-card .ef-auth-btn{height:52px;margin-top:6px;border-radius:14px;background:linear-gradient(110deg,#176b48,#0e5237);box-shadow:0 9px 19px rgba(17,91,58,.18);font-size:.98rem;letter-spacing:.01em}
+.ef-auth-card .ef-auth-btn:hover{transform:translateY(-2px);background:linear-gradient(110deg,#1b7952,#0e5237);box-shadow:0 13px 24px rgba(17,91,58,.23)}
+.ef-auth-alt{padding-top:18px;border-top:1px solid #edf0e9;font-size:.88rem}
+.ef-auth-alt a{color:#176b48}
+.ef-auth-alt a:hover{color:#0b422d}
+@media(max-width:760px){
+  .ef-auth{padding:36px 18px 54px}
+  .ef-auth-layout{gap:16px}
+  .ef-auth-art{min-height:0;padding:28px;border-radius:26px}
+  .ef-auth-art:after{width:200px;height:200px}
+  .ef-auth-illustration{max-width:330px;margin:12px auto}
+  .ef-auth-illustration svg{max-height:180px}
+  .ef-auth-art h2{font-size:1.9rem}
+  .ef-auth-card{padding:30px 26px;border-radius:26px}
+}
+@media(max-width:460px){
+  .ef-auth{padding:24px 12px 40px}
+  .ef-auth-art{padding:23px}
+  .ef-auth-card{padding:27px 20px}
+}
