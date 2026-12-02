@@ -1966,24 +1966,17 @@
 .ef-card .ef-btn{align-self:flex-start;width:auto;padding:5px 9px;border:1px solid #dcefe2;background:transparent;color:#75ad89;font-size:.76rem;font-weight:600;box-shadow:none;transition:background .2s ease,border-color .2s ease}
 .ef-card .ef-btn:hover{background:#f0f8f3;border-color:#cde5d5;color:#55936f}
 .ef-quiz-progress-save{margin-top:12px;color:var(--ef-green);font-size:.9rem;font-weight:600}
-.ef-profile-photo-form{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:11px;width:min(100%,600px);margin:22px 0 28px;padding:23px 25px;border:1px solid #dce9dc;border-radius:22px;background:linear-gradient(135deg,#f1f7ee 0%,#fffefa 72%);box-shadow:0 12px 30px rgba(18,61,45,.08);box-sizing:border-box;overflow:hidden}
-.ef-profile-photo-form:before{position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#8ab596,#d7bd77);content:""}
-.ef-profile-photo-heading{display:flex;align-items:center;gap:14px;margin-bottom:3px}
-.ef-profile-photo-icon{display:grid;flex:none;width:48px;height:48px;place-items:center;border:1px solid #d6e5d5;border-radius:16px;background:#fff;color:#397653}
-.ef-profile-photo-icon svg{width:25px;height:25px}
-.ef-profile-photo-heading h3{margin:0 0 3px;color:#123d2d;font-family:"Source Serif 4",Georgia,serif;font-size:1.28rem;font-weight:600;letter-spacing:-.02em}
-.ef-profile-photo-heading p{margin:0;color:#6d7b70;font-family:"Source Serif 4",Georgia,serif;font-size:.98rem;line-height:1.4}
-.ef-profile-photo-form>label{color:#284a35;font-family:"Source Serif 4",Georgia,serif;font-size:1rem;font-weight:600}
-.ef-profile-photo-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:100%;max-width:100%}
-.ef-profile-photo-controls input[type=file]{flex:1;min-width:220px;max-width:100%;padding:8px;border:1px solid #d5e1d4;border-radius:12px;background:rgba(255,255,255,.86);color:#526257;font:inherit;font-size:12px;box-sizing:border-box}
-.ef-profile-photo-controls input[type=file]::file-selector-button{margin-right:10px;padding:9px 13px;border:0;border-radius:9px;background:#eaf2e7;color:#234a34;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s ease}
-.ef-profile-photo-controls input[type=file]::file-selector-button:hover{background:#dcebd9}
-.ef-profile-photo-button{display:inline-flex;flex:none;align-items:center;gap:9px;border:0;border-radius:999px;padding:11px 18px;background:#174c35;color:#fff;font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 5px 12px rgba(23,76,53,.16);transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
-.ef-profile-photo-button span{color:#d9c783;font-size:17px;line-height:1}
-.ef-profile-photo-button:hover{transform:translateY(-2px);background:#0b6844;box-shadow:0 8px 16px rgba(23,76,53,.2)}
-.ef-profile-photo-form small{color:#77847b;font-family:"Source Serif 4",Georgia,serif;font-size:.86rem}
-.ef-profile-photo-message{width:min(100%,600px);margin:12px 0 0;padding:11px 14px;border:1px solid #cfe3d2;border-radius:12px;background:#f0f7ef;color:#286a45;font-family:"Source Serif 4",Georgia,serif;font-size:14px;font-weight:600;box-sizing:border-box}
-@media(max-width:560px){.ef-profile-photo-controls{align-items:stretch;flex-direction:column}.ef-profile-photo-controls input[type=file]{width:100%;min-width:0}.ef-profile-photo-button{width:100%}}
+.ef-profile-photo-form{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:min(100%,480px);margin:14px 0 20px;padding:14px 16px;border:1px solid #e2e8de;border-radius:14px;background:#fbfcf8;box-sizing:border-box}
+.ef-profile-photo-form>label{color:#365642;font-size:12px;font-weight:700}
+.ef-profile-photo-controls{display:flex;align-items:center;gap:8px;width:100%;max-width:100%}
+.ef-profile-photo-controls input[type=file]{flex:1;min-width:0;max-width:100%;padding:5px;border:1px solid #dce4d8;border-radius:9px;background:#fff;color:#647269;font:inherit;font-size:11px;box-sizing:border-box}
+.ef-profile-photo-controls input[type=file]::file-selector-button{margin-right:7px;padding:6px 9px;border:0;border-radius:7px;background:#edf3e9;color:#345640;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.ef-profile-photo-controls input[type=file]::file-selector-button:hover{background:#e1ebdd}
+.ef-profile-photo-button{flex:none;border:0;border-radius:9px;padding:8px 12px;background:#176743;color:#fff;font:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:background .18s ease}
+.ef-profile-photo-button:hover{background:#0f5438}
+.ef-profile-photo-form small{color:#849087;font-size:10px}
+.ef-profile-photo-message{width:min(100%,480px);margin:10px 0 0;padding:8px 11px;border:1px solid #d7e7d7;border-radius:10px;background:#f3f8f1;color:#386b49;font-size:12px;font-weight:600;box-sizing:border-box}
+@media(max-width:560px){.ef-profile-photo-controls{align-items:stretch;flex-direction:column}.ef-profile-photo-controls input[type=file]{width:100%}.ef-profile-photo-button{align-self:flex-start}}
 
 /* ACABAMENTO VISUAL COMPARTILHADO */
 :root{
