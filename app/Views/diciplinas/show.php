@@ -46,10 +46,10 @@ $n = count($d['conteudos']);
             <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
             <input type="hidden" name="disciplina_slug" value="<?= e($d['slug']) ?>">
             <input type="hidden" name="conteudo_slug" value="<?= e($c['slug']) ?>">
-            <button type="submit" class="ef-btn">Adicionar ao plano de estudos</button>
+            <button type="submit" class="ef-btn">+ Adicionar ao plano</button>
           </form>
         <?php else: ?>
-          <a href="<?= e(url('user/login')) ?>" class="ef-btn">Entre para adicionar ao plano</a>
+          <a href="<?= e(url('user/login')) ?>" class="ef-btn">Entrar para adicionar</a>
         <?php endif; ?>
       </article>
     <?php endforeach; ?>

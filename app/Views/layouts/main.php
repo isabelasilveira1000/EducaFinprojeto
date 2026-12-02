@@ -74,7 +74,7 @@ $linkDisciplina = static function (array $d): string {
     <!-- CSS -->
     <link rel="stylesheet" href="<?= asset('css/styles.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/estilo.css') ?>">
-    <link rel="stylesheet" href="<?= asset('css/educafin.css') ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/educafin.css')) ?>?v=<?= filemtime(__DIR__ . '/../../../public/css/educafin.css') ?>">
 
 </head>
 
