@@ -137,6 +137,24 @@ $linkDisciplina = static function (array $d): string {
                         Cadastrar
                     </a>
                 </div>
+            <?php else: ?>
+                <div class="ef-top-auth" aria-label="Acesso à conta">
+                    <a class="ef-top-auth-login" href="<?= e(url('user/perfil')) ?>">
+                        <i class="fa-regular fa-user" aria-hidden="true"></i>
+                        Meu perfil
+                    </a>
+                    <form
+                        class="ef-top-auth-logout"
+                        method="post"
+                        action="<?= e(url('user/logout')) ?>"
+                    >
+                        <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+                        <button type="submit" class="ef-top-auth-register">
+                            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                            Sair
+                        </button>
+                    </form>
+                </div>
             <?php endif; ?>
 
         </div>
@@ -175,52 +193,6 @@ $linkDisciplina = static function (array $d): string {
 
                 <?php endforeach; ?>
 
-
-                <!-- ÁREA DO USUÁRIO -->
-                <?php if ($logado): ?>
-
-                    <li class="ef-right">
-
-                        <a href="<?= e(url('user/perfil')) ?>">
-
-                            <i class="fa-regular fa-user"
-                               aria-hidden="true"></i>
-
-                            Usuário
-
-                        </a>
-
-                    </li>
-
-                    <!-- SAIR -->
-                    <li>
-
-                        <form
-                            class="ef-logout"
-                            method="post"
-                            action="<?= e(url('user/logout')) ?>"
-                        >
-
-                            <input
-                                type="hidden"
-                                name="csrf"
-                                value="<?= e($_SESSION['csrf']) ?>"
-                            >
-
-                            <button type="submit">
-
-                                <i class="fa-solid fa-arrow-right-from-bracket"
-                                   aria-hidden="true"></i>
-
-                                Sair
-
-                            </button>
-
-                        </form>
-
-                    </li>
-
-                <?php endif; ?>
 
             </ul>
 
