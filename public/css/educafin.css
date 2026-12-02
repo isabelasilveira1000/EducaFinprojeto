@@ -2130,3 +2130,74 @@
 @media(prefers-reduced-motion:reduce){
   .ef-body *, .ef-body *:before, .ef-body *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* PLANO DE ESTUDOS: VISUALIZAÇÃO */
+.ef-profile{width:min(1120px,calc(100% - 40px));margin:38px auto 84px}
+.ef-profile>.ef-crumb{display:flex;align-items:center;gap:10px;margin-bottom:22px;color:#748178}
+.ef-profile>.ef-crumb a{color:#397653}
+.ef-plan-header{isolation:isolate;padding:clamp(32px,5vw,52px);border:1px solid rgba(255,255,255,.14);border-radius:30px;background:linear-gradient(118deg,#103d2c 0%,#15583c 58%,#26734d 100%);box-shadow:0 22px 48px rgba(16,61,44,.2)}
+.ef-plan-header:before{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 18%,rgba(224,198,121,.28),transparent 30%),radial-gradient(ellipse at 18% 110%,rgba(255,255,255,.10),transparent 38%);content:"";pointer-events:none}
+.ef-plan-header:after{right:-48px;top:-212px;width:360px;height:360px;border-color:rgba(255,255,255,.19);box-shadow:0 0 0 34px rgba(255,255,255,.045),0 0 0 70px rgba(255,255,255,.025)}
+.ef-plan-header>*{position:relative;z-index:1}
+.ef-plan-header>span{padding:8px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.09);color:#e2d29a;font-size:.68rem;letter-spacing:.16em}
+.ef-plan-title{margin:17px 0 10px;font-size:clamp(2.3rem,5vw,3.3rem);line-height:1.05}
+.ef-plan-header .ef-sub{max-width:590px;font-size:1.12rem}
+.ef-plan-dashboard{gap:16px;margin:18px 0 24px}
+.ef-plan-stat{position:relative;min-height:112px;overflow:hidden;padding:22px 24px;border-radius:22px;background:linear-gradient(145deg,#fffefa,#f9faf4);box-shadow:0 8px 22px rgba(20,58,39,.065)}
+.ef-plan-stat:after{position:absolute;right:-26px;top:-33px;width:95px;height:95px;border-radius:50%;background:rgba(220,237,220,.4);content:""}
+.ef-plan-stat:nth-child(2):after{background:rgba(239,224,178,.34)}
+.ef-plan-stat:nth-child(3):after{background:rgba(198,225,204,.45)}
+.ef-plan-stat>span{position:relative;z-index:1;width:54px;height:54px;border:1px solid rgba(18,103,67,.08);border-radius:18px;background:#e8f2e7;color:#236e49}
+.ef-plan-stat:nth-child(2)>span{background:#f7f0dc;color:#9a7730}
+.ef-plan-stat strong{position:relative;z-index:1;font-family:var(--ef-serif);font-size:2rem;font-weight:600;letter-spacing:-.035em}
+.ef-plan-stat p{position:relative;z-index:1;font-size:.84rem}
+.ef-plan-goal{grid-template-columns:minmax(0,1fr) minmax(230px,310px);gap:28px;padding:28px;border-color:#e1e8d9;border-radius:24px;background:linear-gradient(115deg,#edf4e9,#f8f4e7);box-shadow:0 8px 22px rgba(20,58,39,.045)}
+.ef-plan-goal h2{font-family:var(--ef-serif);font-size:1.55rem;font-weight:600;letter-spacing:-.025em}
+.ef-plan-goal form{padding:18px;border:1px solid rgba(33,80,52,.09);border-radius:18px;background:rgba(255,255,255,.76);box-shadow:0 4px 12px rgba(20,58,39,.045)}
+.ef-plan-goal input{height:46px;border-radius:12px;background:#fff}
+.ef-plan-goal .ef-btn{min-height:44px;padding:10px 16px;border-radius:12px;box-shadow:0 5px 13px rgba(18,103,67,.14)}
+.ef-plan-progress{padding:25px 28px;border-color:#e3e9df;border-radius:23px;background:linear-gradient(145deg,#fffefa,#fbfcf8);box-shadow:0 9px 24px rgba(20,58,39,.06)}
+.ef-plan-head h2{font-family:var(--ef-serif);font-size:1.55rem;font-weight:600;letter-spacing:-.02em}
+.ef-plan-head strong{padding:7px 12px;border:1px solid #dce9dd;border-radius:999px;background:#eff6ed;color:#276747}
+.ef-plan-progress .ef-bar{height:16px;border:1px solid #d8e2d5;background:#e7eee3;box-shadow:inset 0 2px 4px rgba(20,58,39,.06)}
+.ef-plan-progress .ef-bar i{background:linear-gradient(90deg,#176743,#55a66c);box-shadow:0 1px 4px rgba(17,80,49,.18)}
+.ef-plan-progress>p{font-family:var(--ef-serif);font-size:.98rem}
+.ef-plan-section-heading{align-items:flex-end;margin:34px 0 20px}
+.ef-plan-section-heading h2{font-size:clamp(1.7rem,3vw,2.15rem)}
+.ef-plan-section-heading>.ef-btn{border-radius:999px;background:#f1e8c9;color:#345138;font-size:.84rem;box-shadow:0 5px 12px rgba(119,94,37,.08)}
+.ef-plan-section-heading>.ef-btn:hover{background:#e8dba9;color:#284330}
+.ef-plan-lesson-list{gap:14px}
+.ef-plan-lesson{padding:22px 24px;border:1px solid #e4e9df;border-left:4px solid #a9d1b0;border-radius:20px;background:linear-gradient(120deg,#fffefa,#fbfcf8);box-shadow:0 7px 18px rgba(20,58,39,.05)}
+.ef-plan-lesson:hover{transform:translateY(-3px);border-color:#c5dac5;border-left-color:#4d9363;box-shadow:0 14px 28px rgba(20,58,39,.09)}
+.ef-plan-lesson-subject{padding:6px 12px;border:1px solid #dbe9dc;background:#eef5eb;color:#34704c;letter-spacing:.025em}
+.ef-plan-lesson-info h3{font-family:var(--ef-serif);font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.ef-plan-lesson-info p{font-family:var(--ef-serif);font-size:.96rem}
+.ef-plan-status{padding:7px 12px;border:1px solid #cee4d1;background:#edf7ed;color:#246b40;letter-spacing:.02em}
+.ef-plan-status.pending{border-color:#eee1bc;background:#fbf5e5;color:#8b6b2a}
+.ef-plan-lesson-actions{min-width:185px;gap:8px}
+.ef-plan-lesson-actions .ef-btn,.ef-plan-lesson-actions button{min-height:42px;border-radius:12px}
+.ef-plan-lesson-actions .ef-btn{box-shadow:0 5px 12px rgba(18,103,67,.12)}
+.ef-plan-secondary-btn,.ef-plan-complete-btn,.ef-plan-remove-btn{border-radius:12px}
+.ef-none{padding:64px 28px;border:1px solid #e2e8dd;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#edf5e9,transparent 62%),#fffefa;box-shadow:0 12px 28px rgba(20,58,39,.06)}
+.ef-none h3{font-family:var(--ef-serif);font-size:1.8rem;font-weight:600}
+.ef-none p{max-width:480px;margin:0 auto 22px;font-family:var(--ef-serif);font-size:1.05rem;line-height:1.65}
+
+@media(max-width:800px){
+  .ef-profile{width:min(680px,calc(100% - 28px));margin-top:24px}
+  .ef-plan-dashboard{grid-template-columns:1fr 1fr}
+  .ef-plan-goal{grid-template-columns:1fr}
+  .ef-plan-goal form{max-width:100%}
+  .ef-plan-lesson{align-items:flex-start}
+}
+@media(max-width:560px){
+  .ef-profile{width:calc(100% - 24px);margin-bottom:48px}
+  .ef-plan-header{padding:28px 22px;border-radius:24px}
+  .ef-plan-dashboard{grid-template-columns:1fr;gap:10px}
+  .ef-plan-stat{min-height:92px;padding:17px 19px}
+  .ef-plan-goal,.ef-plan-progress{padding:20px;border-radius:20px}
+  .ef-plan-section-heading{align-items:stretch;flex-direction:column}
+  .ef-plan-section-heading>.ef-btn{align-self:flex-start}
+  .ef-plan-lesson{flex-direction:column;padding:20px;gap:18px}
+  .ef-plan-lesson-actions{width:100%;min-width:0}
+  .ef-plan-head{align-items:flex-start}
+}
