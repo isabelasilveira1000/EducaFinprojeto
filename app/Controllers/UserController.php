@@ -145,10 +145,76 @@ class UserController
 
     public function perfil(): void
     {
+        $user = $this->requireLogin();
+        $photoMessage = $_SESSION['profile_photo_message'] ?? null;
+        unset($_SESSION['profile_photo_message']);
+
         $this->render('users/perfil', [
             'title' => 'Meu perfil',
-            'user' => $this->requireLogin(),
+            'user' => $user,
+            'csrf' => $this->csrfToken(),
+            'photoMessage' => $photoMessage,
         ]);
+    }
+
+    public function atualizarFoto(): void
+    {
+        $this->requirePost();
+        $this->checkCsrf();
+        $user = $this->requireLogin();
+
+        $foto = $_FILES['photo'] ?? null;
+        if (!is_array($foto) || (int) ($foto['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            $_SESSION['profile_photo_message'] = 'Selecione uma imagem válida para enviar.';
+            header('Location: ' . url('user/perfil'));
+            exit;
+        }
+
+        $caminhoTemporario = (string) ($foto['tmp_name'] ?? '');
+        $tamanho = (int) ($foto['size'] ?? 0);
+        if ($tamanho <= 0 || $tamanho > 3 * 1024 * 1024 || !is_uploaded_file($caminhoTemporario)) {
+            $_SESSION['profile_photo_message'] = 'A imagem deve ter até 3 MB.';
+            header('Location: ' . url('user/perfil'));
+            exit;
+        }
+
+        $tiposPermitidos = [
+            'image/jpeg' => '.jpg',
+            'image/png' => '.png',
+            'image/webp' => '.webp',
+        ];
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($caminhoTemporario);
+        $imagem = @getimagesize($caminhoTemporario);
+
+        if (
+            !is_string($mime) ||
+            !isset($tiposPermitidos[$mime]) ||
+            $imagem === false ||
+            ($imagem['mime'] ?? '') !== $mime
+        ) {
+            $_SESSION['profile_photo_message'] = 'Use uma imagem JPG, PNG ou WEBP.';
+            header('Location: ' . url('user/perfil'));
+            exit;
+        }
+
+        $diretorio = dirname(__DIR__, 2) . '/public/uploads/avatars';
+        if (!is_dir($diretorio) && !mkdir($diretorio, 0755, true) && !is_dir($diretorio)) {
+            $_SESSION['profile_photo_message'] = 'Não foi possível preparar o armazenamento da foto.';
+            header('Location: ' . url('user/perfil'));
+            exit;
+        }
+
+        $nomeArquivo = bin2hex(random_bytes(16)) . $tiposPermitidos[$mime];
+        if (!move_uploaded_file($caminhoTemporario, $diretorio . '/' . $nomeArquivo)) {
+            $_SESSION['profile_photo_message'] = 'Não foi possível salvar a foto. Tente novamente.';
+            header('Location: ' . url('user/perfil'));
+            exit;
+        }
+
+        User::atualizarFoto((int) $user['id'], $nomeArquivo);
+        $_SESSION['profile_photo_message'] = 'Sua foto de perfil foi atualizada.';
+        header('Location: ' . url('user/perfil'));
+        exit;
     }
 
     public function plano(): void

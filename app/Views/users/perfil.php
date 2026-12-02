@@ -1,11 +1,14 @@
 
 <?php
 /** @var array<string,mixed> $user */
+/** @var string $csrf */
 
 $nome = (string) ($user['name'] ?? '');
 $email = (string) ($user['email'] ?? '');
 $telefone = (string) ($user['phone'] ?? '');
 $foto = (string) ($user['photo'] ?? '');
+$csrf = (string) ($csrf ?? '');
+$photoMessage = (string) ($photoMessage ?? '');
 
 $nomeExibicao = $nome !== '' ? $nome : 'Estudante';
 
@@ -92,6 +95,33 @@ $iniciais = mb_strtoupper(
                 </div>
 
             </div>
+
+            <?php if ($photoMessage !== ''): ?>
+                <p class="ef-profile-photo-message" role="status">
+                    <?= e($photoMessage) ?>
+                </p>
+            <?php endif; ?>
+
+            <form
+                class="ef-profile-photo-form"
+                action="<?= e(url('user/atualizarFoto')) ?>"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+                <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                <label for="profile-photo">Foto de perfil</label>
+                <div class="ef-profile-photo-controls">
+                    <input
+                        type="file"
+                        id="profile-photo"
+                        name="photo"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                    >
+                    <button type="submit" class="ef-profile-photo-button">Salvar foto</button>
+                </div>
+                <small>JPG, PNG ou WEBP. Tamanho máximo: 3 MB.</small>
+            </form>
 
             <div class="ef-profile-divider"></div>
 
