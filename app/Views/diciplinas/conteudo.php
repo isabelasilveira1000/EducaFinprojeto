@@ -565,12 +565,14 @@ document.querySelectorAll('[data-ef-quiz]').forEach(form => {
         resultado.className = 'ef-quiz-result';
 
         resultado.innerHTML = `
-            <div class="ef-result-icon"></div>
-
-            <h3>Quiz finalizado!</h3>
-
-            <div class="ef-result-score">
+            <div class="ef-result-heading">
+                <div class="ef-result-title">
+                    <span class="ef-result-kicker">RESULTADO DO QUIZ</span>
+                    <h3>Quiz finalizado!</h3>
+                </div>
+                <div class="ef-result-score">
                 ${acertos} <span>/ ${total}</span>
+                </div>
             </div>
 
             <p>

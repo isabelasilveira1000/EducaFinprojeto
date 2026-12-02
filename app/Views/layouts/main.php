@@ -349,7 +349,5 @@ $linkDisciplina = static function (array $d): string {
 
     <script src="<?= asset('js/educafin.js') ?>" defer></script>
 
-    <script src="<?= asset('js/quiz-conteudo.js') ?>" defer></script>
-
 </body>
 </html>
