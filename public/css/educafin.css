@@ -2046,13 +2046,13 @@
 .ef-hero:before{
   position:absolute;
   inset:0;
-  background-image:linear-gradient(rgba(164,155,132,.48) 1px,transparent 1px),linear-gradient(90deg,rgba(164,155,132,.48) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(145,136,112,.68) 1px,transparent 1px),linear-gradient(90deg,rgba(145,136,112,.68) 1px,transparent 1px);
   background-size:52px 52px;
   content:"";
   pointer-events:none;
-  opacity:.82;
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,#000 30%,transparent 78%);
-  mask-image:radial-gradient(ellipse at center,#000 0%,#000 30%,transparent 78%);
+  opacity:.95;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,#000 48%,transparent 88%);
+  mask-image:radial-gradient(ellipse at center,#000 0%,#000 48%,transparent 88%);
 }
 .ef-hero-in{position:relative;z-index:1}
 .ef-hero-in{max-width:1280px;padding-top:88px;padding-bottom:100px}
