@@ -1965,3 +1965,4 @@
 .ef-card .ef-plan-add-form{margin-top:auto}
 .ef-card .ef-btn{align-self:flex-start;width:auto;padding:5px 9px;border:1px solid #dcefe2;background:transparent;color:#75ad89;font-size:.76rem;font-weight:600;box-shadow:none;transition:background .2s ease,border-color .2s ease}
 .ef-card .ef-btn:hover{background:#f0f8f3;border-color:#cde5d5;color:#55936f}
+.ef-quiz-progress-save{margin-top:12px;color:var(--ef-green);font-size:.9rem;font-weight:600}

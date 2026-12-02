@@ -113,6 +113,33 @@ class PlanoController extends BaseController
         exit;
     }
 
+    // Registra no plano a conclusão do quiz de um conteúdo.
+    public function concluirQuiz(): void
+    {
+        $this->requirePost();
+        $this->checkCsrf();
+
+        $user = $this->requireLogin();
+        $disciplinaSlug = trim($_POST['disciplina_slug'] ?? '');
+        $conteudoSlug = trim($_POST['conteudo_slug'] ?? '');
+
+        if (Disciplina::findConteudo($disciplinaSlug, $conteudoSlug) === null) {
+            http_response_code(404);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['ok' => false, 'message' => 'Conteúdo não encontrado.']);
+            return;
+        }
+
+        StudyProgress::concluirConteudo(
+            (int) $user['id'],
+            $disciplinaSlug,
+            $conteudoSlug
+        );
+
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => true]);
+    }
+
     // Marca uma aula como concluída.
     public function concluir(string $id = ''): void
     {

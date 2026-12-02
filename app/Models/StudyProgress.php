@@ -50,6 +50,26 @@ class StudyProgress
         $stmt->execute([$id, $userId]);
     }
 
+    // Marca como concluído o conteúdo finalizado no quiz e o adiciona ao plano.
+    public static function concluirConteudo(
+        int $userId,
+        string $disciplinaSlug,
+        string $conteudoSlug
+    ): void {
+        $stmt = Database::connect()->prepare(
+            'INSERT INTO study_progress
+             (user_id, disciplina_slug, conteudo_slug, completed_at)
+             VALUES (?, ?, ?, NOW())
+             ON DUPLICATE KEY UPDATE completed_at = NOW()'
+        );
+
+        $stmt->execute([
+            $userId,
+            $disciplinaSlug,
+            $conteudoSlug,
+        ]);
+    }
+
     // Reabre uma aula concluída.
     public static function reabrir(int $id, int $userId): void
     {

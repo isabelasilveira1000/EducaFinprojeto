@@ -332,7 +332,14 @@ $conceito = str_replace(
                     <form
                         class="ef-quiz-form"
                         data-ef-quiz
+                        data-progress-url="<?= !empty($_SESSION['user_id']) ? e(url('plano/concluirQuiz')) : '' ?>"
                     >
+
+                        <?php if (!empty($_SESSION['user_id'])): ?>
+                            <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+                            <input type="hidden" name="disciplina_slug" value="<?= e($disciplinaSlug) ?>">
+                            <input type="hidden" name="conteudo_slug" value="<?= e($conteudoSlug) ?>">
+                        <?php endif; ?>
 
                         <?php foreach ($quiz as $i => $questao): ?>
 
@@ -587,6 +594,39 @@ document.querySelectorAll('[data-ef-quiz]').forEach(form => {
                 ${porcentagem}% de aproveitamento
             </p>
         `;
+
+        const progressoSalvo = document.createElement('p');
+        progressoSalvo.className = 'ef-quiz-progress-save';
+        progressoSalvo.setAttribute('role', 'status');
+
+        if (form.dataset.progressUrl) {
+            progressoSalvo.textContent = 'Salvando seu progresso no plano...';
+            resultado.appendChild(progressoSalvo);
+
+            fetch(form.dataset.progressUrl, {
+                method: 'POST',
+                body: new FormData(form),
+                credentials: 'same-origin'
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Não foi possível salvar o progresso.');
+                    }
+                    return response.json();
+                })
+                .then(() => {
+                    progressoSalvo.textContent =
+                        'Conteúdo concluído e salvo no seu plano de estudos.';
+                })
+                .catch(() => {
+                    progressoSalvo.textContent =
+                        'Quiz finalizado, mas não foi possível salvar o progresso no plano.';
+                });
+        } else {
+            progressoSalvo.textContent =
+                'Entre na sua conta para salvar o progresso no plano de estudos.';
+            resultado.appendChild(progressoSalvo);
+        }
 
         resultado.scrollIntoView({
             behavior: 'smooth',
