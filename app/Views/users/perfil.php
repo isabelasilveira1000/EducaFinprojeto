@@ -109,7 +109,19 @@ $iniciais = mb_strtoupper(
                 enctype="multipart/form-data"
             >
                 <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                <label for="profile-photo">Foto de perfil</label>
+                <div class="ef-profile-photo-heading">
+                    <span class="ef-profile-photo-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/>
+                            <path d="m8 9 4-4 4 4M12 5v10"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3>Personalize seu perfil</h3>
+                        <p>Adicione uma foto para deixar seu espaço com a sua cara.</p>
+                    </div>
+                </div>
+                <label for="profile-photo">Escolha uma imagem</label>
                 <div class="ef-profile-photo-controls">
                     <input
                         type="file"
@@ -118,9 +130,11 @@ $iniciais = mb_strtoupper(
                         accept="image/jpeg,image/png,image/webp"
                         required
                     >
-                    <button type="submit" class="ef-profile-photo-button">Salvar foto</button>
+                    <button type="submit" class="ef-profile-photo-button">
+                        Salvar foto <span aria-hidden="true">→</span>
+                    </button>
                 </div>
-                <small>JPG, PNG ou WEBP. Tamanho máximo: 3 MB.</small>
+                <small>JPG, PNG ou WEBP · até 3 MB</small>
             </form>
 
             <div class="ef-profile-divider"></div>
